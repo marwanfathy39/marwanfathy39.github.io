@@ -74,8 +74,10 @@ function renderMain() {
   $("#sayText").innerHTML = `<span class="pic"><img src="img/tharaa/g10-t.webp" alt="" loading="lazy"></span>` + t.say.split(" ").map(w => `<span class="sw">${esc(w)}</span>`).join(" ");
   // photo sequence: a few gallery pictures from every project, mixed, small files
   mqSeq = [];
-  const per = P.map(p => { const n = p.gallery || 0, k = Math.min(6, n); return Array.from({ length: k }, (_, i) => ({ p, src: `img/${p.slug}/g${pad(1 + Math.floor(i * n / k))}-s.webp` })); });
-  for (let r = 0; per.some(l => l[r]) && mqSeq.length < 30; r++) per.forEach(l => l[r] && mqSeq.length < 30 && mqSeq.push(l[r]));
+  // 12 sharp pictures, a few from each project, mixed (larger files on large screens)
+  const big = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) > 1300, sz = big ? "-m" : "-t";
+  const per = featured().map(p => { const n = p.gallery || 0, k = Math.min(3, n); return Array.from({ length: k }, (_, i) => ({ p, src: `img/${p.slug}/g${pad(1 + Math.floor(i * n / k))}${sz}.webp` })); });
+  for (let r = 0; per.some(l => l[r]) && mqSeq.length < 12; r++) per.forEach(l => l[r] && mqSeq.length < 12 && mqSeq.push(l[r]));
   mqLoaded = false;
   $("#mqImg").src = mqSeq[0].src;
   const fin = $("#mqFinal"), end = S.mqEnd || "villa-g/g06"; fin.sizes = "100vw"; fin.srcset = `img/${end}-m.webp 1400w, img/${end}.webp 2400w`; fin.src = `img/${end}-m.webp`;
@@ -132,29 +134,72 @@ function renderMain() {
 }
 
 /* ================= all projects: type filter + index ================= */
-function renderIndex() {
+/* ---------- all projects: a deck of cards per category ----------
+   desktop: the deck deals into a fan; hover spreads it into a row (overlapping when there are many)
+   phone / tablet: the cards deal into a swipeable row */
+const deck = $("#deck");
+let deckHover = false, deckSeen = false, deckTimer = 0;
+const deckTouch = () => matchMedia("(max-width:820px), (hover:none)").matches;
+function layoutDeck(state) {
+  const cards = $$(".dk", deck), n = cards.length; if (!n) return;
+  const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
+  if (deckTouch()) {
+    const w = cards[0].offsetWidth + 14;
+    cards.forEach((c, i) => {
+      c.style.zIndex = n - i;
+      c.style.transform = state === "stack" ? `translate3d(${(-i * w * rtl).toFixed(1)}px,0,0) rotate(${((i % 3) - 1) * 2.5}deg)` : "";
+    });
+    return;
+  }
+  const cw = deck.clientWidth, W = cards[0].offsetWidth, mid = (n - 1) / 2;
+  let sx = 0, rot = 0, lift = 0;
+  if (state === "fan") { const fw = Math.min(cw * .62, W + (n - 1) * W * .5); sx = n > 1 ? (fw - W) / (n - 1) : 0; rot = Math.min(7, 34 / n); lift = 3; }
+  if (state === "spread") { const gap = 22; sx = n * W + (n - 1) * gap <= cw ? W + gap : (cw - W) / Math.max(1, n - 1); }
+  cards.forEach((c, i) => {
+    const d = i - mid;
+    c.style.zIndex = state === "fan" ? 40 - Math.round(Math.abs(d) * 2) : i + 1;
+    c.style.transform = state === "stack"
+      ? `translate3d(${(d * 3).toFixed(1)}px,${(Math.abs(d) * 2).toFixed(1)}px,0) rotate(${(((i * 37) % 7) - 3) * 1.2}deg)`
+      : `translate3d(${(d * sx * rtl).toFixed(1)}px,${(d * d * lift).toFixed(1)}px,0) rotate(${(d * rot * rtl).toFixed(2)}deg)`;
+  });
+}
+const deckState = () => !deckSeen ? "stack" : deckTouch() ? "row" : deckHover ? "spread" : "fan";
+function deal() {
+  deck.classList.add("dealing"); clearTimeout(deckTimer);
+  layoutDeck(deckState());
+  deckTimer = setTimeout(() => deck.classList.remove("dealing"), 900 + $$(".dk", deck).length * 55);
+}
+function renderIndex(anim) {
   const t = L(), secs = [...new Set(P.map(sectorKey))];
   if (filter !== "all" && !secs.includes(filter)) filter = "all";
   const label = k => pr(P.find(p => sectorKey(p) === k)).sector;
   $("#filters").innerHTML = [["all", t.allFilter, P.length], ...secs.map(k => [k, label(k), P.filter(p => sectorKey(p) === k).length])]
     .map(([k, l, n]) => `<button type="button" role="tab" data-f="${esc(k)}" aria-selected="${k === filter}">${esc(l)}<sup>${n}</sup></button>`).join("");
-  $("#index").innerHTML = P.filter(p => filter === "all" || sectorKey(p) === filter).map(p => {
-    const c = pr(p);
-    return `<li style="--pa:${esc(p.accent)}"><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" data-img="img/${esc(p.slug)}/hero-m.webp">
-      <span class="n">${esc(p.num)}</span><span class="t">${esc(c.title)}</span><span class="s">${esc(c.type)}</span><span class="l">${esc(c.location)}</span><span class="y">${esc(p.year)}</span><span class="arrow"></span></a></li>`;
-  }).join("");
+  const list = P.filter(p => filter === "all" || sectorKey(p) === filter);
+  const build = () => {
+    deck.innerHTML = list.map((p, i) => {
+      const c = pr(p);
+      return `<a class="dk" href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" style="--pa:${esc(p.accent)};--i:${i}">
+        <span class="frame"><img src="img/${esc(p.slug)}/hero-m.webp" alt="${esc(c.title)}" loading="lazy" decoding="async"></span>
+        <span class="dk-n">${esc(p.num)}</span><span class="dk-s">${esc(c.sector)}</span>
+        <span class="dk-t"><b>${esc(c.title)}</b><small>${esc(c.type)} · ${esc(p.year)}</small></span></a>`;
+    }).join("");
+    deck.scrollLeft = 0;
+    layoutDeck("stack");
+    if (deckSeen) requestAnimationFrame(() => requestAnimationFrame(deal));
+  };
+  if (anim && deck.children.length && deckSeen) { layoutDeck("stack"); setTimeout(build, 420); } else build();
 }
 $("#filters").addEventListener("click", e => {
-  const b = e.target.closest("[data-f]"); if (!b) return;
-  filter = b.dataset.f; renderIndex();
+  const b = e.target.closest("[data-f]"); if (!b || b.dataset.f === filter) return;
+  filter = b.dataset.f; renderIndex(true);
 });
-// small picture that follows the pointer over the index (desktop only)
-const peek = $("#peek"), peekImg = $("img", peek);
-if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  $("#index").addEventListener("pointerover", e => { const a = e.target.closest("a[data-img]"); if (!a) return; peekImg.src = a.dataset.img; peek.classList.add("on"); });
-  $("#index").addEventListener("pointerleave", () => peek.classList.remove("on"));
-  $("#index").addEventListener("pointermove", e => { peek.style.transform = `translate3d(${e.clientX + 24}px,${e.clientY - 90}px,0)`; }, { passive: true });
-}
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !deckSeen) { deckSeen = true; deal(); } }), { threshold: .3 }).observe(deck);
+deck.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !deckTouch()) { deckHover = true; layoutDeck(deckState()); } });
+deck.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !deckTouch()) { deckHover = false; layoutDeck(deckState()); } });
+deck.addEventListener("focusin", () => { if (!deckTouch()) { deckHover = true; layoutDeck(deckState()); } });
+deck.addEventListener("focusout", () => { if (!deckTouch() && !deck.matches(":hover")) { deckHover = false; layoutDeck(deckState()); } });
+addEventListener("resize", () => layoutDeck(deckState()));
 
 /* photo section: load its small pictures only when it gets close */
 new IntersectionObserver(es => es.forEach(e => {
@@ -305,6 +350,7 @@ function scenes(y, vw, vh) {
     $("#mqBg").style.transform = `scale(${(1 + p * .9).toFixed(4)}) rotate(${(p * 40).toFixed(2)}deg)`;
     mq.classList.toggle("open", p > .9);
     mq.classList.toggle("moved", p > .02);
+    $("#mqRing").style.strokeDashoffset = (100 - clamp(p / .9) * 100).toFixed(2);
   }
 }
 

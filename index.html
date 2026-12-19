@@ -90,8 +90,8 @@
     <div class="stack" id="cards"></div>
     <div class="all" id="all">
       <div class="all-head"><h3 class="all-title" data-t="allTitle"></h3><div class="filters" id="filters" role="tablist"></div></div>
-      <ol class="index" id="index"></ol>
-      <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+      <div class="deck" id="deck"></div>
+      <p class="deck-hint"><span class="hv" data-t="deckHover"></span><span class="sw" data-t="deckSwipe"></span></p>
     </div>
   </section>
 
@@ -113,7 +113,7 @@
       </svg>
       <div class="mq-pic" id="mqPic"><img id="mqImg" alt="" decoding="async"><img id="mqFinal" alt="" loading="lazy" decoding="async"></div>
       <div class="mq-meta"><span class="label" id="mqName"></span><span class="mq-count" id="mqCount"></span></div>
-      <p class="mq-hint" data-t="mqHint"></p>
+      <div class="mq-guide" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="bar" id="mqRing" cx="32" cy="32" r="29" pathLength="100"/><path class="chev" d="M25 29l7 7 7-7"/></svg><span data-t="mqHint"></span></div>
       <div class="mq-end"><span class="label" id="mqLabel"></span><h2 class="mq-line" data-t="mqLine"></h2></div>
     </div>
   </section>
