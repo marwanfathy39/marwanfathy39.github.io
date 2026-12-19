@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marwan Fathy · Interior design portfolio</title>
+<meta name="claude:search" content="Interior design portfolio website for a senior interior designer and 3D visualiser, in English and Arabic. Visitors browse five projects, open each one into a full case study with drawings, materials, before-and-after views and render galleries, and reach the designer by WhatsApp, email or Behance. Warm paper background, serif titles and bronze accents, like an architect's printed book.">
+<meta name="description" content="Marwan Fathy, senior interior designer and 3D visualiser. Selected work 2022–2026 across Saudi Arabia, the UAE and Egypt.">
+<meta property="og:title" content="Marwan Fathy · Interior design portfolio">
+<meta property="og:description" content="Spaces, drawn to be built. Selected work 2022–2026.">
+<meta property="og:image" content="img/site/og.jpg">
+<meta name="theme-color" content="#F3EDE3">
+<link rel="preload" href="fonts/cg-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cg-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>try{var d=document.documentElement,t=localStorage.getItem("mf-theme"),f=localStorage.getItem("mf-font");if(t==="dark"||t==="fun")d.dataset.theme=t;if(f==="bodoni"||f==="jost")d.dataset.font=f}catch(e){}</script>
+</head>
+<body>
+<div class="loader" id="loader"><span class="mf">MF</span></div>
+
+<header class="top" id="top">
+  <a class="mark" href="#home" aria-label="Home"><span class="mf">MF</span></a>
+  <nav class="nav">
+    <a href="#work" data-t="nav.work"></a>
+    <a href="#about" data-t="nav.about"></a>
+    <a href="#contact" data-t="nav.contact"></a>
+  </nav>
+  <div class="tools">
+    <a class="pill ghost pdf-link" target="_blank" rel="noopener"><span class="lg" data-t="nav.pdf"></span><span class="sm" data-t="nav.pdfShort"></span></a>
+    <div class="style-wrap">
+      <button class="themebtn" id="themeBtn" type="button" aria-expanded="false" aria-controls="stylePanel"><i></i></button>
+      <div class="stylepanel" id="stylePanel" role="dialog">
+        <span class="label" data-t="style.mode"></span>
+        <div class="swatches" id="swatches">
+          <button type="button" data-theme-set="light"><i class="sw-light"></i><span data-t="style.light"></span></button>
+          <button type="button" data-theme-set="dark"><i class="sw-dark"></i><span data-t="style.dark"></span></button>
+          <button type="button" data-theme-set="fun"><i class="sw-fun"></i><span data-t="style.fun"></span></button>
+        </div>
+        <span class="label" data-t="style.type"></span>
+        <div class="fontset" id="fontset">
+          <button type="button" data-font-set="classic"><b class="f-cg">Aa</b><span>Cormorant</span></button>
+          <button type="button" data-font-set="bodoni"><b class="f-bm">Aa</b><span>Bodoni</span></button>
+          <button type="button" data-font-set="jost"><b class="f-js">Aa</b><span>Jost</span></button>
+        </div>
+      </div>
+    </div>
+    <button class="pill lang" id="langBtn" type="button" data-t="nav.lang"></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home">
+    <div class="hero-bg"><img src="img/site/cover.webp" alt="" fetchpriority="high"></div>
+    <div class="hero-top">
+      <h1 class="hname split" id="hname"></h1>
+      <p class="hline" data-t="line"></p>
+      <p class="links"><a href="#work" data-t="seeWork"></a><a href="#contact" data-t="getInTouch"></a></p>
+    </div>
+    <ul class="hero-row" id="heroRow"></ul>
+    <p class="hero-cap" data-t="sub"></p>
+    <div class="badge" id="badge" aria-hidden="true"><div class="spin"><svg viewBox="0 0 120 120"><defs><path id="bpath" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g class="b-en"><text direction="ltr"><textPath href="#bpath" id="badgeText"></textPath></text></g><g class="b-ar" id="badgeAr"></g><path class="b-arch" d="M50 72V59a10 10 0 0 1 20 0v13z"/></svg></div></div>
+  </section>
+
+  <section class="collage" id="collage">
+    <div class="pin">
+      <h2 class="c-title split" id="collageTitle"></h2>
+      <div class="c-cards" id="cCards"></div>
+      <div class="c-end"><span class="label" id="cLabel"></span><a class="pill light" id="cGo"></a></div>
+    </div>
+  </section>
+
+  <section class="say" id="approach">
+    <span class="label" data-t="approach"></span>
+    <p class="say-text" id="sayText"></p>
+    <p class="say-note" data-t="stmtNote"></p>
+  </section>
+
+  <section class="work" id="work">
+    <div class="head">
+      <h2 class="title split" id="workTitle"></h2>
+      <p class="lead" data-t="workIntro"></p>
+    </div>
+    <div class="stack" id="cards"></div>
+    <div class="all" id="all">
+      <div class="all-head"><h3 class="all-title" data-t="allTitle"></h3><div class="filters" id="filters" role="tablist"></div></div>
+      <ol class="index" id="index"></ol>
+      <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+    </div>
+  </section>
+
+  <section class="iso" id="iso">
+    <div class="pin">
+      <div class="iso-head"><span class="label" data-t="isoLabel"></span><h2 class="iso-title split" id="isoTitle"></h2><p data-t="isoNote"></p></div>
+      <div class="iso-stage" id="isoStage"></div>
+      <div class="iso-foot"><div><span class="label" data-t="isoLabel"></span><h3 id="isoName"></h3><p id="isoSub"></p></div><div class="iso-n"><b id="isoNum">01</b><span id="isoOf"></span></div></div>
+      <div class="iso-bar"><i id="isoBar"></i></div>
+    </div>
+  </section>
+
+  <section class="mq" id="mq">
+    <div class="pin">
+      <svg class="mq-bg" id="mqBg" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="rings"><circle r="90"/><circle r="170"/><circle r="260"/><circle r="370" class="dash"/><circle r="480"/></g>
+        <g class="ticks" id="mqTicks"></g>
+        <path class="cross" d="M-2000 0H2000M0 -2000V2000"/>
+      </svg>
+      <div class="mq-pic" id="mqPic"><img id="mqImg" alt="" decoding="async"><img id="mqFinal" alt="" loading="lazy" decoding="async"></div>
+      <div class="mq-meta"><span class="label" id="mqName"></span><span class="mq-count" id="mqCount"></span></div>
+      <p class="mq-hint" data-t="mqHint"></p>
+      <div class="mq-end"><span class="label" id="mqLabel"></span><h2 class="mq-line" data-t="mqLine"></h2></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-pic"><div class="frame"><img src="img/site/portrait.webp" alt="Marwan Fathy" loading="lazy" data-speed="0.06"></div></div>
+      <div class="about-main">
+        <span class="label" data-t="nav.about"></span>
+        <h2 class="title split" id="aboutTitle"></h2>
+        <p class="profile" data-t="profile"></p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+    <div class="about-cols">
+      <div class="exp"><h3 class="label" data-t="expTitle"></h3><ol id="exp"></ol></div>
+      <div class="facts-col" id="aboutFacts"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <span class="label" data-t="nav.contact"></span>
+    <h2 class="title big split" id="contactTitle"></h2>
+    <p class="lead" data-t="contactIntro"></p>
+    <div class="contact-links" id="contactLinks"></div>
+  </section>
+</main>
+
+<footer class="foot"><span class="mf">MF</span><span data-t="footer"></span></footer>
+
+<!-- project view, filled by script -->
+<div class="project" id="project" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="project-scroll" id="projectScroll"></div>
+  <div class="pbar">
+    <button class="pill back" id="pBack" type="button"></button>
+    <span class="pbar-title" id="pTitle"></span>
+    <button class="xbtn" id="pClose" type="button" aria-label="Close"><i></i><i></i></button>
+  </div>
+</div>
+<div class="flyer" id="flyer"><img alt=""></div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-ui">
+    <span class="lb-count" id="lbCount"></span>
+    <span class="lb-cap" id="lbCap"></span>
+    <button class="xbtn light" id="lbClose" type="button" aria-label="Close"><i></i><i></i></button>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous"></button>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next"></button>
+  </div>
+</div>
+
+<script src="data/site.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

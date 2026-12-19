@@ -1,0 +1,312 @@
+/*
+  PROJECTS — one entry per project. To add a project:
+  1. Put its images in img/<slug>/ : hero + hero-m, as .webp (run website/webp.py after imgs.py),
+     gNN + gNN-m (1400) + gNN-t (900) gallery, sNN + sNN-t (drawing sheets).
+  2. Copy one entry below, change slug, numbers and text (en + ar).
+  The order of this list is the order on the site.
+
+  Optional per project:
+    featured: false        -> leave it out of the big stacked cards; it still shows in
+                              "All projects" (index + type filter), the 3D strip and its own page.
+                              Keep about 4-6 projects featured; everything else goes in the index.
+    collage: ["hero-m.webp", "g02-t.webp"]  -> pictures it gives the opening collage (default: hero-m)
+    video: { type: "youtube" | "vimeo", id: "VIDEO_ID" }
+    beforeAfter: [{ before: "before1.webp", after: "g06-m.webp", en: "...", ar: "..." }]
+*/
+window.PROJECTS = [
+{
+  slug: "tharaa", featured: true, collage: ["hero-m.webp", "g10-t.webp"], num: "01", accent: "#9A5F2E", year: "2026", area: "355",
+  gallery: 19, sheets: 8, video: null, iso: ["iso.webp", "iso-f.webp"],
+  palette: [["#EEE9E3","Marble white","أبيض رخامي"],["#CFC3B5","Stone plaster","لياسة حجرية"],["#E2A15A","Onyx amber","عنبري الأونيكس"],["#B9773E","Cognac","كونياك"],["#A9675A","Terracotta","تيراكوتا"],["#5E4030","Walnut","جوز"],["#3F3934","Graphite carpet","موكيت جرافيت"]],
+  en: {
+    title: "Tharaa Office", tagline: "Walnut, marble and onyx",
+    sector: "Workplace", type: "Corporate office", location: "Saudi Arabia",
+    areaText: "About 355 m², 2 floors", client: "Tharaa, through DELI",
+    role: "Concept, interior design, 3D visualisation and shop drawings",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "The office occupies two floors. The ground floor holds the arrival and the main workspace: a marble reception under a circular coffer, a feature stair with lit treads, and an open studio behind glass. The first floor holds the secretary's area against backlit onyx, the manager's office and the boardroom.",
+      "Stone-effect plaster, walnut at reception and meeting points, and dark carpet in the work areas run through both floors."
+    ],
+    challenge: "Reception is the first space visitors enter, and it had to establish the brand within a working office.",
+    solution: "A full-height wall of walnut panels on a curved plan, with the logo centred, sets a warm first impression. The walnut continues through the rest of the office.",
+    figures: [["121","recessed downlights across both floors"],["3","lit coffers: one round over reception, two ovals over the meeting tables"],["2.91 m","from floor to the finished ceiling"]],
+    journeyIntro: "Visitors follow a single, direct route from the entrance to reception and the stair. The team sits to one side behind glass, keeping the arrival calm.",
+    journey: [
+      ["The front door","Arched doors open onto white marble and the lit stair."],
+      ["Reception","A stone desk under a planted walnut shelf and a crystal light."],
+      ["The studio","Eight desks behind glass and blinds, on a dark carpet."],
+      ["Up the stair","Every tread lit from below, past a walnut stringer."],
+      ["The secretary","One desk in front of backlit onyx and curved walnut."],
+      ["The manager","Slatted walnut, leather chairs and a lounge by the window."]
+    ],
+    materialsIntro: "A neutral grey-beige shell of plaster, marble and carpet lets the warm materials lead. Walnut marks the reception and meeting points, and onyx is reserved for a single feature wall.",
+    materials: [["Walnut veneer","Reception wave wall, doors and desks"],["Backlit onyx","The secretary wall"],["Stone-look plaster","The walls on both floors"],["Marble porcelain","Reception, stair and secretary floors"],["Carpet tiles","Studios, offices and meeting rooms"],["Oak floor","The manager's office"],["Walnut slats","Behind the manager's desk"],["Terracotta leather","Manager and guest chairs"]],
+    sheetTitles: ["Visitor journey","Zoning and circulation","Ceiling and lighting","Key elevations","Detail: reception feature wall","The ground floor in 3D","The first floor in 3D","Materials and finishes"]
+  },
+  ar: {
+    title: "مكتب ثراء", tagline: "خشب الجوز والرخام والأونيكس",
+    sector: "مساحات العمل", type: "مكتب شركة", location: "المملكة العربية السعودية",
+    areaText: "نحو 355 م²، على طابقين", client: "ثراء، عبر DELI",
+    role: "الفكرة التصميمية، التصميم الداخلي، الإظهار ثلاثي الأبعاد والرسومات التنفيذية",
+    tools: "AutoCAD، 3ds Max، Corona Renderer",
+    overview: [
+      "يشغل المكتب طابقين. يضم الطابق الأرضي منطقة الوصول ومساحة العمل الرئيسية: مكتب استقبال من الرخام تحت سقف دائري غائر، ودرج مميز بدرجات مضاءة، واستوديو مفتوح خلف الزجاج. ويضم الطابق الأول منطقة السكرتارية أمام جدار من الأونيكس المضاء من الخلف، ومكتب المدير، وقاعة الاجتماعات.",
+      "تمتد عبر الطابقين لياسة بملمس الحجر، مع خشب الجوز في الاستقبال ونقاط الاجتماع، وموكيت داكن في مناطق العمل."
+    ],
+    challenge: "الاستقبال هو أول ما يراه الزائر، وكان عليه أن يقدّم هوية الشركة داخل مكتب يعمل يوميًا.",
+    solution: "جدار كامل الارتفاع من ألواح الجوز على مسقط منحنٍ، يتوسطه الشعار، يمنح انطباعًا أول دافئًا. ويستمر خشب الجوز في بقية المكتب.",
+    figures: [["121","إضاءة سقفية غائرة في الطابقين"],["3","أسقف غائرة مضاءة: دائرية فوق الاستقبال وبيضاويتان فوق طاولتي الاجتماعات"],["2.91 م","من الأرضية إلى السقف النهائي"]],
+    journeyIntro: "يسلك الزائر مسارًا واحدًا مباشرًا من المدخل إلى الاستقبال والدرج، بينما يجلس فريق العمل جانبًا خلف الزجاج، فيبقى الوصول هادئًا.",
+    journey: [
+      ["الباب الأمامي","أبواب مقوّسة تنفتح على الرخام الأبيض والدرج المضاء."],
+      ["الاستقبال","مكتب حجري تحت رف من الجوز تعلوه النباتات وثريا كريستال."],
+      ["الاستوديو","ثمانية مكاتب خلف الزجاج والستائر على موكيت داكن."],
+      ["صعود الدرج","كل درجة مضاءة من أسفلها بجوار جانب من خشب الجوز."],
+      ["السكرتارية","مكتب واحد أمام الأونيكس المضاء والجوز المنحني."],
+      ["مكتب المدير","شرائح الجوز، وكراسٍ جلدية، وجلسة بجوار النافذة."]
+    ],
+    materialsIntro: "غلاف محايد رمادي بيجي من اللياسة والرخام والموكيت يترك القيادة للخامات الدافئة. الجوز يحدد الاستقبال ونقاط الاجتماع، والأونيكس مخصص لجدار مميز واحد.",
+    materials: [["قشرة خشب الجوز","جدار الاستقبال المموج والأبواب والمكاتب"],["أونيكس مضاء","جدار السكرتارية"],["لياسة بملمس الحجر","جدران الطابقين"],["بورسلان رخامي","أرضيات الاستقبال والدرج والسكرتارية"],["بلاط موكيت","الاستوديوهات والمكاتب وغرف الاجتماعات"],["أرضية بلوط","مكتب المدير"],["شرائح الجوز","خلف مكتب المدير"],["جلد تيراكوتا","كراسي المدير والضيوف"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","الواجهات الرئيسية","تفصيلة: جدار الاستقبال","الطابق الأرضي ثلاثي الأبعاد","الطابق الأول ثلاثي الأبعاد","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "villa-g", featured: true, collage: ["hero-m.webp", "g02-t.webp"], num: "02", accent: "#8C7350", year: "2022", area: "290",
+  gallery: 14, sheets: 7,
+  video: null, /* he will send the walkthrough link: { type: "youtube", id: "..." } */
+  palette: [["#F1EADF","Warm ivory","عاجي دافئ"],["#E6DCCD","Cream marble","رخام كريمي"],["#A69786","Taupe linen","كتان رمادي بني"],["#9C8463","Sand bouclé","بوكليه رملي"],["#C2A477","Brushed brass","نحاس مصقول"],["#7A6656","Warm grey","رمادي دافئ"],["#5F5750","Graphite inlay","تطعيم جرافيت"]],
+  en: {
+    title: "Villa G", tagline: "Built around a planted court",
+    sector: "Residential", type: "Private villa", location: "Riyadh, KSA",
+    areaText: "290 m² open space", client: "Ground-floor open space, in a villa designed with another architect",
+    clientLabel: "Scope",
+    role: "Concept, layout, interior design, 3D visualisation and shop drawings",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "Villa G is a family residence in Riyadh, designed with another architect. My scope was the centre of the ground floor: about 290 m² combining the entrance, stair hall, reception, dining room and kitchen.",
+      "With no partitions, the floor defines each area: a marble inlay under seating and dining, a cream field for circulation, and a planted court under a skylight at the centre."
+    ],
+    challenge: "A deep, open-plan ground floor with little daylight reaching its centre.",
+    solution: "A planted court under a 2.80 m skylight anchors the centre of the plan. Living, dining and the stair are arranged around it.",
+    figures: [["2.8 m","square skylight, set exactly over the planter"],["130 m","of hidden LED cove, tracing every zone"],["3.60 m","clear height, plus a 0.60 m ceiling void"]],
+    journeyIntro: "Guests and family share one entrance, so the route through the house needs to be clear. The tree court stays in view throughout.",
+    journey: [
+      ["The front door","Double doors open onto lit consoles, veined marble and the inlaid floor."],
+      ["The stair","Grey marble treads, lit from below, climb past a wall of veined white marble."],
+      ["The tree","In the middle, a cloud-pruned tree under the skylight, ringed by glowing globes."],
+      ["The reception","Two seating groups in ivory and sand along a wall of tall curtains."],
+      ["The fireplace","A marble column with a fire and a TV faces the seats and hides the hall."],
+      ["Dining and kitchen","A marble table under copper tubes, with the kitchen island beside it."]
+    ],
+    materialsIntro: "A restrained base of ivory walls, cream marble and soft fabrics allows two features to lead: the black-and-white marble floor and the veined feature marble. Brass is used sparingly.",
+    materials: [["White marble","The stair wall and the big feature panels"],["Grey-veined marble","Columns and the fireplace column"],["Inlaid marble floor","Under every room you stay in"],["Warm grey marble","Stair treads and the kitchen wall"],["Brushed brass","Handrails, skirting and table bases"],["Sand bouclé","Armchairs and the dining chairs"],["Taupe linen","Floor-to-ceiling curtains"],["Fluted panels","The wall that hides the WC and stores"]],
+    sheetTitles: ["Visitor journey","Zoning and circulation","Ceiling and lighting","Section A–A","Detail: the central tree court","The ground floor in 3D","Materials and finishes"]
+  },
+  ar: {
+    title: "فيلا G", tagline: "بيت يلتف حول فناء أخضر",
+    sector: "سكني", type: "فيلا خاصة", location: "الرياض، السعودية",
+    areaText: "290 م² مساحة مفتوحة", client: "المساحة المفتوحة في الطابق الأرضي، ضمن فيلا صممها معماري آخر",
+    clientLabel: "نطاق العمل",
+    role: "الفكرة التصميمية، التخطيط، التصميم الداخلي، الإظهار ثلاثي الأبعاد والرسومات التنفيذية",
+    tools: "AutoCAD، 3ds Max، Corona Renderer",
+    overview: [
+      "فيلا G مسكن عائلي في الرياض، صُمم بالتعاون مع معماري آخر. كان نطاق عملي هو قلب الطابق الأرضي: نحو 290 م² تجمع المدخل وبهو الدرج والاستقبال وغرفة الطعام والمطبخ.",
+      "في غياب الفواصل، تحدد الأرضية كل منطقة: تطعيم رخامي تحت الجلسات والطعام، ومساحة كريمية للحركة، وفناء مزروع تحت منور في المنتصف."
+    ],
+    challenge: "طابق أرضي مفتوح وعميق لا يصل ضوء النهار إلى وسطه إلا قليلًا.",
+    solution: "فناء مزروع تحت منور بعرض 2.80 م يثبّت مركز المسقط، وتتوزع حوله المعيشة والطعام والدرج.",
+    figures: [["2.8 م","منور مربع فوق الحوض المزروع تمامًا"],["130 م","من إضاءة LED المخفية ترسم حدود كل منطقة"],["3.60 م","ارتفاع صافٍ، يعلوه فراغ سقف بعمق 0.60 م"]],
+    journeyIntro: "يتشارك الضيوف والعائلة مدخلًا واحدًا، لذلك يجب أن يكون المسار داخل البيت واضحًا. ويبقى فناء الشجرة ظاهرًا طوال الوقت.",
+    journey: [
+      ["الباب الأمامي","باب مزدوج ينفتح على كونسولات مضاءة ورخام معرّق وأرضية مطعّمة."],
+      ["الدرج","درجات من الرخام الرمادي مضاءة من أسفلها بجوار جدار من الرخام الأبيض المعرّق."],
+      ["الشجرة","في المنتصف شجرة مشذّبة تحت المنور تحيط بها كرات مضيئة."],
+      ["الاستقبال","جلستان بألوان العاجي والرملي على امتداد جدار من الستائر العالية."],
+      ["المدفأة","عمود رخامي بمدفأة وشاشة يواجه الجلسات ويحجب الممر."],
+      ["الطعام والمطبخ","طاولة رخامية تحت أنابيب نحاسية، وبجوارها جزيرة المطبخ."]
+    ],
+    materialsIntro: "قاعدة هادئة من الجدران العاجية والرخام الكريمي والأقمشة الناعمة تترك المجال لعنصرين: أرضية الرخام الأبيض والأسود، والرخام المعرّق المميز. والنحاس مستخدم بقدر محسوب.",
+    materials: [["رخام أبيض","جدار الدرج والألواح الكبيرة المميزة"],["رخام بعروق رمادية","الأعمدة وعمود المدفأة"],["أرضية رخام مطعّمة","تحت كل مساحة جلوس"],["رخام رمادي دافئ","درجات السلم وجدار المطبخ"],["نحاس مصقول","الدرابزين والوزرات وقواعد الطاولات"],["بوكليه رملي","الكراسي المفردة وكراسي الطعام"],["كتان رمادي بني","ستائر من الأرض إلى السقف"],["ألواح مضلّعة","الجدار الذي يخفي دورة المياه والمخازن"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","القطاع A–A","تفصيلة: فناء الشجرة","الطابق الأرضي ثلاثي الأبعاد","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "shift-ward", featured: true, collage: ["g02-t.webp"], num: "03", accent: "#8D4E17", year: "2026", area: "95",
+  gallery: 12, sheets: 7, video: null,
+  palette: [["#F1E1D0","Warm ivory","عاجي دافئ"],["#E6C9AC","Soft sand","رملي ناعم"],["#C79E7B","Natural oak","بلوط طبيعي"],["#B48A64","Honey wood","خشب عسلي"],["#D69651","Champagne gold","ذهبي شامبين"],["#8D4E17","Deep bronze","برونزي داكن"]],
+  en: {
+    title: "Shift Ward", tagline: "A flower boutique planned around one counter",
+    sector: "Retail", type: "Flower & gift boutique", location: "Saudi Arabia",
+    areaText: "About 95 m²", client: "Private Saudi client, through DELI",
+    role: "Concept design, 3D visualisation, shop drawings",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "A Saudi client required a flower and gift shop with a working studio. Flowers are stored, arranged, photographed for social media and wrapped in the same room, so the space works as both a shop and a small studio.",
+      "The unit came with awkward columns, the underside of a stair and irregular walls. The main column became the centre of the main counter, the stair soffit was concealed above a dropped gypsum ceiling, and the projections were absorbed into built-in gypsum joinery."
+    ],
+    challenge: "A structural column in the middle of the sales floor.",
+    solution: "The main counter is planned as a 3.27 m U around the column, making it the focal point and combining wrapping and payment at one station.",
+    figures: [["59","recessed downlights on an even grid, so every display is lit the same"],["7","panel lights in the cold room, cooler and brighter for the fresh stems"],["3.27 m","main counter, built around the column"]],
+    journeyIntro: "The plan is organised around the main counter at the centre of the shop. Displays sit on a single loop that starts at the shopfront and returns to the counter.",
+    journey: [
+      ["The storefront","A gold-framed sign and a clear glass front put the counter on show from the street."],
+      ["The counter in view","Inside the door, the round counter is the first thing you see, and the room turns around it."],
+      ["Niches and podium","Lit arched niches line the wall. The oak podium puts the stems of the week at eye level."],
+      ["The cold room","A planted screen leads to the glass cold room, where the fresh stems are kept and picked."],
+      ["Add a gift","A lit gold shelf of glass vases and a chiller of branded desserts sit on the way back."],
+      ["Wrapped and paid","Ribbons and papers on the wall behind the counter. The flowers are wrapped and paid for in one place."]
+    ],
+    materialsIntro: "Seven materials make up the scheme. Oak and ivory keep the space calm so the flowers provide the colour; gold and a single amber line of light add a sense of occasion.",
+    materials: [["Natural oak","Counter front, planted screen and the niche cabinets"],["Ivory terrazzo","Counter top and the column at its centre"],["Champagne gold","Niche frames, column collar, photo-counter hood, vase shelf"],["Amber acrylic","The light line along the counter"],["Marble-look porcelain","Floor throughout"],["Warm ivory paint","Walls and ceiling"],["Taupe fabric","Waiting chairs"]],
+    sheetTitles: ["Visitor journey","Zoning and circulation","Ceiling and lighting","Key elevation","Detail: the main counter","The shop in 3D","Materials and finishes"]
+  },
+  ar: {
+    title: "شفت ورد", tagline: "متجر زهور يدور حول كاونتر واحد",
+    sector: "تجزئة", type: "متجر زهور وهدايا", location: "المملكة العربية السعودية",
+    areaText: "نحو 95 م²", client: "عميل سعودي خاص، عبر DELI",
+    role: "الفكرة التصميمية، الإظهار ثلاثي الأبعاد، الرسومات التنفيذية",
+    tools: "AutoCAD، 3ds Max، Corona Renderer",
+    overview: [
+      "طلب عميل سعودي متجرًا للزهور والهدايا يضم استوديو عمل. تُخزَّن الزهور وتُنسَّق وتُصوَّر لوسائل التواصل وتُغلَّف في الغرفة نفسها، فتعمل المساحة متجرًا واستوديو صغيرًا معًا.",
+      "جاءت الوحدة بأعمدة في مواضع صعبة، وبطن درج من الطابق العلوي، وجدران غير منتظمة. أصبح العمود الرئيسي مركز الكاونتر، وأُخفي بطن الدرج فوق سقف جبسي منخفض، واستوعبت أعمال الجبس المدمجة البروزات."
+    ],
+    challenge: "عمود إنشائي في منتصف صالة البيع.",
+    solution: "صُمم الكاونتر الرئيسي على شكل U بطول 3.27 م حول العمود، فصار نقطة التركيز وجمع التغليف والدفع في محطة واحدة.",
+    figures: [["59","إضاءة سقفية غائرة على شبكة منتظمة، فتُضاء كل المعروضات بالتساوي"],["7","إضاءات بانل في غرفة التبريد، أبرد وأسطع للزهور الطازجة"],["3.27 م","الكاونتر الرئيسي حول العمود"]],
+    journeyIntro: "يتمحور المسقط حول الكاونتر الرئيسي في وسط المتجر. تصطف المعروضات على مسار دائري واحد يبدأ من الواجهة ويعود إلى الكاونتر.",
+    journey: [
+      ["الواجهة","لافتة بإطار ذهبي وواجهة زجاجية شفافة تُظهر الكاونتر من الشارع."],
+      ["الكاونتر أمامك","بعد الباب مباشرة، الكاونتر الدائري أول ما تراه، والمساحة كلها تدور حوله."],
+      ["الكوات والمنصة","كوات مقوّسة مضاءة على الجدار، ومنصة البلوط تضع زهور الأسبوع في مستوى النظر."],
+      ["غرفة التبريد","حاجز مزروع يقود إلى غرفة التبريد الزجاجية حيث تُحفظ الزهور الطازجة وتُختار."],
+      ["أضف هدية","رف ذهبي مضاء للمزهريات الزجاجية وثلاجة حلويات تحمل العلامة في طريق العودة."],
+      ["التغليف والدفع","الأشرطة وأوراق التغليف على الجدار خلف الكاونتر، فتُغلَّف الزهور ويُدفع ثمنها في مكان واحد."]
+    ],
+    materialsIntro: "سبع خامات تكوّن التصميم. البلوط والعاجي يُبقيان المساحة هادئة لتمنح الزهور اللون، والذهبي مع خط ضوء عنبري واحد يضيفان إحساسًا بالمناسبة.",
+    materials: [["بلوط طبيعي","واجهة الكاونتر والحاجز المزروع وخزائن الكوات"],["تيرازو عاجي","سطح الكاونتر والعمود في وسطه"],["ذهبي شامبين","إطارات الكوات وطوق العمود وغطاء كاونتر التصوير ورف المزهريات"],["أكريليك عنبري","خط الضوء على امتداد الكاونتر"],["بورسلان بمظهر الرخام","الأرضية بالكامل"],["دهان عاجي دافئ","الجدران والسقف"],["قماش رمادي بني","كراسي الانتظار"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","الواجهة الرئيسية","تفصيلة: الكاونتر الرئيسي","المتجر ثلاثي الأبعاد","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "shay-ajab", featured: true, collage: ["hero-m.webp", "g07-t.webp"], num: "04", accent: "#B05A2C", year: "2026", area: "30",
+  gallery: 9, sheets: 9, video: null,
+  beforeAfter: [
+    { before: "before1.webp", after: "g06-m.webp", en: ["The counter","A wood counter with a mosaic wall became one stone counter with the pastry case first in line."], ar: ["الكاونتر","كاونتر خشبي وجدار موزاييك أصبحا كاونترًا حجريًا واحدًا تتقدمه فاترينة الحلويات."] },
+    { before: "before3.webp", after: "g02-m.webp", en: ["The full length","The dark wall cladding came off. The mural now closes the view, with the stone counter along the right."], ar: ["على امتداد الوحدة","أُزيلت الكسوة الداكنة، وأصبحت الجدارية تختم المشهد، والكاونتر الحجري على اليمين."] },
+    { before: "before2.webp", after: "g01-m.webp", en: ["The front","The front still matches the compound. The change is what you see through the glass."], ar: ["الواجهة","ما زالت الواجهة متسقة مع المجمع، والتغيير هو ما تراه عبر الزجاج."] }
+  ],
+  palette: [["#F3E9DC","Warm ivory","عاجي دافئ"],["#E4D3BC","Soft sand","رملي ناعم"],["#BB602E","Caramel leather","جلد كراميل"],["#4A2A1A","Walnut brown","بني الجوز"],["#C9A24B","Brushed gold","ذهبي مصقول"],["#A39E96","Stone grey","رمادي حجري"],["#1E1E1E","Charcoal","فحمي"]],
+  en: {
+    title: "Shay Ajab", tagline: "A compact tea café with a hand-drawn mural",
+    sector: "Hospitality", type: "Tea & sweets café", location: "United Arab Emirates",
+    areaText: "30.4 m²", client: "Logo by DELI, studio DELI", clientLabel: "Brand",
+    role: "Concept design, 3D visualisation, shop drawings, wall mural",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "Shay Ajab serves Emirati tea and sweets from a small unit within a compound of cafés. The shopfront follows the compound's common design; the interior is built around the brand, a gold A designed by DELI, and a wall mural I drew of an Emirati man drinking tea.",
+      "Within 30 m², all retail functions are grouped along the counter and the north wall, and a leather banquette occupies the opposite corner, keeping seating to the perimeter."
+    ],
+    challenge: "A 30 m² unit, 8.0 × 3.8 m, needed seating, display and a service counter, with the entrance at the centre of the frontage.",
+    solution: "Seating, display and storage are kept to the perimeter: an L-shaped banquette in one corner, the counter and display opposite, and shelving above. The centre stays clear for circulation.",
+    figures: [["10","square downlights, set between the existing AC diffusers"],["6","tube pendants, five over the counter"],["21 m","of LED cove around the dropped ceiling"]],
+    journeyIntro: "Visits are short, so the sequence is kept simple. From the entrance the mural is seen first, then the sweets display and the till, with seating in the corner to one side.",
+    journey: [
+      ["The storefront","A gold A and a warm glow behind the glass, while the front matches its neighbours."],
+      ["The mural","Inside, the mural of a man drinking tea faces the door, set in the arched wall."],
+      ["Pick a sweet","The pastry case comes first on the counter, so sweets are chosen before you order."],
+      ["Order and pay","Tea, coffee and the till on one stone counter, under a line of tube pendants."],
+      ["Take a seat","A caramel leather banquette wraps the corner, under the fluted logo wall."],
+      ["Take some home","Tins and bottles of tea on lit walnut shelves, right behind the counter."]
+    ],
+    beforeIntro: "The unit was previously a café, with an existing floor and a basic ceiling. Much of the fit-out was removed and replaced; the coloured terrazzo floor was retained and set the palette for the new scheme.",
+    materialsIntro: "Eight materials make up the scheme. The retained terrazzo set the colours: caramel and walnut for warmth, grey stone and steel on the service side, and gold used only for brand elements.",
+    materials: [["Caramel leather","The L-shaped banquette"],["Walnut veneer","Shelving wall, tables and chair legs"],["Fluted panels","Logo wall and the corner under the wave"],["Terrazzo","The existing floor, whose chips set the palette"],["Grey stone","Service counter and pastry-case base"],["Steel & brass","Back counter, case frame and the logo letters"],["Metal mesh","Doors under the shelves"],["Bouclé","The chairs"]],
+    sheetTitles: ["Before and after","Visitor journey","Zoning and circulation","Ceiling and lighting","Key elevations","Detail: layout and feature wall","The mural","The café in 3D","Materials and finishes"]
+  },
+  ar: {
+    title: "شاي عجب", tagline: "مقهى شاي صغير بجدارية مرسومة باليد",
+    sector: "ضيافة", type: "مقهى شاي وحلويات", location: "الإمارات العربية المتحدة",
+    areaText: "30.4 م²", client: "الشعار من تصميم DELI، الاستوديو DELI", clientLabel: "الهوية",
+    role: "الفكرة التصميمية، الإظهار ثلاثي الأبعاد، الرسومات التنفيذية، الجدارية",
+    tools: "AutoCAD، 3ds Max، Corona Renderer",
+    overview: [
+      "يقدّم شاي عجب الشاي والحلويات الإماراتية من وحدة صغيرة داخل مجمع مقاهٍ. تتبع الواجهة التصميم الموحد للمجمع، بينما بُني الداخل حول الهوية، حرف A ذهبي صممته DELI، وحول جدارية رسمتها لرجل إماراتي يشرب الشاي.",
+      "في 30 م² فقط، تجتمع كل وظائف البيع على امتداد الكاونتر والجدار الشمالي، وتشغل جلسة جلدية الركن المقابل، فتبقى الجلسات على الأطراف."
+    ],
+    challenge: "وحدة مساحتها 30 م² بأبعاد 8.0 × 3.8 م، تحتاج إلى جلسات وعرض وكاونتر خدمة، والمدخل في منتصف الواجهة.",
+    solution: "الجلسات والعرض والتخزين على الأطراف: جلسة على شكل L في ركن، والكاونتر والعرض في المقابل، والرفوف أعلاه. ويبقى الوسط حرًا للحركة.",
+    figures: [["10","إضاءات سقفية مربعة بين فتحات التكييف القائمة"],["6","إضاءات معلّقة أنبوبية، خمس منها فوق الكاونتر"],["21 م","من إضاءة LED المخفية حول السقف المنخفض"]],
+    journeyIntro: "الزيارات قصيرة، لذلك جاء التسلسل بسيطًا. من المدخل تظهر الجدارية أولًا، ثم عرض الحلويات والكاشير، والجلسة في الركن جانبًا.",
+    journey: [
+      ["الواجهة","حرف A ذهبي ووهج دافئ خلف الزجاج، والواجهة متسقة مع جيرانها."],
+      ["الجدارية","في الداخل، جدارية رجل يشرب الشاي تواجه الباب داخل الجدار المقوّس."],
+      ["اختر حلوى","فاترينة الحلويات أولًا على الكاونتر، فتختار الحلوى قبل الطلب."],
+      ["اطلب وادفع","الشاي والقهوة والكاشير على كاونتر حجري واحد تحت صف من الإضاءات الأنبوبية."],
+      ["اجلس","جلسة من الجلد الكراميل تلتف حول الركن تحت جدار الشعار المضلّع."],
+      ["خذ معك","علب وزجاجات الشاي على رفوف جوز مضاءة خلف الكاونتر مباشرة."]
+    ],
+    beforeIntro: "كانت الوحدة مقهى سابقًا بأرضية قائمة وسقف بسيط. أُزيل الكثير من التشطيبات واستُبدل، واحتُفظ بأرضية التيرازو الملونة التي حددت ألوان التصميم الجديد.",
+    materialsIntro: "ثماني خامات تكوّن التصميم. حدّد التيرازو المحتفظ به الألوان: الكراميل والجوز للدفء، والحجر الرمادي والستانلس في جانب الخدمة، والذهبي لعناصر الهوية فقط.",
+    materials: [["جلد كراميل","الجلسة على شكل L"],["قشرة خشب الجوز","جدار الرفوف والطاولات وأرجل الكراسي"],["ألواح مضلّعة","جدار الشعار والركن تحت الموجة"],["تيرازو","الأرضية القائمة التي حددت الألوان"],["حجر رمادي","كاونتر الخدمة وقاعدة فاترينة الحلويات"],["ستانلس ونحاس","الكاونتر الخلفي وإطار الفاترينة وحروف الشعار"],["شبك معدني","أبواب أسفل الرفوف"],["بوكليه","الكراسي"]],
+    sheetTitles: ["قبل وبعد","رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","الواجهات الرئيسية","تفصيلة: المسقط والجدار المميز","الجدارية","المقهى ثلاثي الأبعاد","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "calofit", featured: true, collage: ["hero-m.webp", "g02-t.webp"], num: "05", accent: "#6E1D3C", year: "2026", area: "43",
+  gallery: 10, sheets: 8, video: null,
+  palette: [["#F2E8DA","Warm ivory","عاجي دافئ"],["#E4C199","Sand gold","ذهبي رملي"],["#C99A64","Oak","بلوط"],["#C9A24B","Brass","نحاس"],["#571032","Berry","توتي"],["#B9B2A8","Terrazzo grey","رمادي التيرازو"],["#1E1E1E","Black steel","حديد أسود"]],
+  en: {
+    title: "CaloFit", tagline: "A healthy food takeaway with an open salad counter",
+    sector: "Food & beverage", type: "Healthy food takeaway", location: "Saudi Arabia",
+    areaText: "43 m²", client: "Logo by DELI, studio DELI", clientLabel: "Brand",
+    role: "Concept design, 3D visualisation, shop drawings, mural concepts",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "CaloFit sells healthy meals for takeaway from a long, narrow unit, 3.7 m wide and over 11 m deep. The brand identity, a deep berry red with a sand-gold leaf, was developed by DELI; my role was to translate it into the interior.",
+      "The double-height front holds two large food murals and a small seating area. Behind it, a single oak counter with a terrazzo top runs the length of the unit, so the food display is visible from the street."
+    ],
+    challenge: "A narrow unit, 3.74 m wide and nearly 12 m deep.",
+    solution: "A single 7.18 m counter runs along the length, with food displayed under glass on the customer side, a staff zone behind and suspended shelving on the back wall.",
+    figures: [["30","downlights: 8 in the front room and 22 in three rows along the counter"],["6.7 m","double-height front room, dropping to 3.1 m over the counter"],["7.18 m","single counter along the length of the unit"]],
+    journeyIntro: "Takeaway visits are brief, so the plan reads as one line. Customers see the food from outside, order at the curved end of the counter, follow the salad display to the drinks fridge and leave the way they came in.",
+    journey: [
+      ["From the street","A berry-red sign, and the curved counter glowing behind the glass."],
+      ["A tall front room","The ceiling rises to 6.7 m over a few tables and a salad mural."],
+      ["A seat at the bar","Three stools at a high bar under the chef mural."],
+      ["Order at the curve","The till and the coffee machine sit on the rounded end of the counter."],
+      ["Walk the salad bar","Fresh bowls under the glass on one side, framed food prints on the other."],
+      ["Take it away","Drinks from the fridge at the end, then back out past the counter."]
+    ],
+    materialsIntro: "Eight materials make up the scheme. Oak and ivory keep the space light, terrazzo and glass keep the food line clean, and the berry red of the brand returns in small gloss accents.",
+    materials: [["Oak veneer","Counter front and tabletops"],["Terrazzo","Counter top"],["Brushed brass","Counter base, logo, picture lights"],["Berry lacquer","Sign, stool frames, coffee machine"],["Textured plaster","Walls and the mural ground"],["Porcelain","The floor"],["Black mesh","Planter rack and shelf frames"],["Clear glass","Sneeze guards and the storefront"]],
+    sheetTitles: ["Visitor journey","Zoning and circulation","Ceiling and lighting","Key elevations","Detail: the service counter","Brand and murals","The shop in 3D","Materials and finishes"]
+  },
+  ar: {
+    title: "كالوفيت", tagline: "مطعم أكل صحي للطلبات الخارجية بكاونتر سلطات مفتوح",
+    sector: "الأغذية والمشروبات", type: "مطعم أكل صحي (تيك أواي)", location: "المملكة العربية السعودية",
+    areaText: "43 م²", client: "الشعار من تصميم DELI، الاستوديو DELI", clientLabel: "الهوية",
+    role: "الفكرة التصميمية، الإظهار ثلاثي الأبعاد، الرسومات التنفيذية، أفكار الجداريات",
+    tools: "AutoCAD، 3ds Max، Corona Renderer",
+    overview: [
+      "يبيع كالوفيت وجبات صحية للطلبات الخارجية من وحدة طويلة وضيقة، عرضها 3.7 م وعمقها أكثر من 11 م. طوّرت DELI الهوية، أحمر توتي داكن مع ورقة بلون ذهبي رملي، وكان دوري ترجمتها إلى التصميم الداخلي.",
+      "تضم الواجهة مزدوجة الارتفاع جداريتين كبيرتين للطعام وجلسة صغيرة. وخلفها يمتد كاونتر واحد من البلوط بسطح تيرازو بطول الوحدة، فيظهر عرض الطعام من الشارع."
+    ],
+    challenge: "وحدة ضيقة، عرضها 3.74 م وعمقها نحو 12 م.",
+    solution: "كاونتر واحد بطول 7.18 م يمتد على طول الوحدة: الطعام معروض تحت الزجاج في جانب العميل، ومنطقة العاملين خلفه، ورفوف معلّقة على الجدار الخلفي.",
+    figures: [["30","إضاءة سقفية: 8 في الغرفة الأمامية و22 في ثلاثة صفوف فوق الكاونتر"],["6.7 م","ارتفاع الغرفة الأمامية المزدوج، وينخفض إلى 3.1 م فوق الكاونتر"],["7.18 م","كاونتر واحد على طول الوحدة"]],
+    journeyIntro: "زيارات الطلب الخارجي قصيرة، فجاء المسقط خطًا واحدًا. يرى العميل الطعام من الخارج، ويطلب عند الطرف المنحني للكاونتر، ويتبع عرض السلطات حتى ثلاجة المشروبات، ثم يخرج من حيث دخل.",
+    journey: [
+      ["من الشارع","لافتة باللون التوتي، والكاونتر المنحني يتوهج خلف الزجاج."],
+      ["غرفة أمامية عالية","يرتفع السقف إلى 6.7 م فوق طاولات قليلة وجدارية سلطة."],
+      ["مقعد عند البار","ثلاثة كراسٍ عالية عند بار مرتفع تحت جدارية الشيف."],
+      ["اطلب عند المنحنى","الكاشير وماكينة القهوة على الطرف المستدير للكاونتر."],
+      ["على امتداد السلطات","أطباق طازجة تحت الزجاج في جانب، وصور طعام مؤطرة في الجانب الآخر."],
+      ["خذ طلبك","المشروبات من الثلاجة في النهاية، ثم الخروج بمحاذاة الكاونتر."]
+    ],
+    materialsIntro: "ثماني خامات تكوّن التصميم. البلوط والعاجي يُبقيان المساحة خفيفة، والتيرازو والزجاج يحافظان على نظافة خط الطعام، ويعود الأحمر التوتي للهوية في لمسات لامعة صغيرة.",
+    materials: [["قشرة بلوط","واجهة الكاونتر وأسطح الطاولات"],["تيرازو","سطح الكاونتر"],["نحاس مصقول","قاعدة الكاونتر والشعار وإضاءات اللوحات"],["دهان توتي لامع","اللافتة وإطارات الكراسي وماكينة القهوة"],["لياسة بملمس","الجدران وخلفية الجداريات"],["بورسلان","الأرضية"],["شبك أسود","حامل النباتات وإطارات الرفوف"],["زجاج شفاف","حواجز الطعام والواجهة"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","الواجهات الرئيسية","تفصيلة: كاونتر الخدمة","الهوية والجداريات","المتجر ثلاثي الأبعاد","الخامات والتشطيبات"]
+  }
+}
+];
