@@ -823,3 +823,14 @@ html[lang=ar] .arch-cats button{font-size:clamp(22px,1.9vw,30px)}
   .arch-open{grid-template-columns:minmax(0,1fr);gap:18px}
   .ao-btn{justify-content:space-between}
 }
+/* archive: smaller, tidier tiles */
+.arch-grid{grid-template-columns:repeat(auto-fill,minmax(180px,230px));gap:30px 22px;justify-content:start}
+.ac .frame{border-radius:12px}
+.ac-t{margin-top:4px;gap:8px}
+.ac-t b{font-size:clamp(19px,1.45vw,23px)}
+.ac small{font-size:12px;line-height:1.4}
+@media (max-width:820px){
+  .arch-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 12px}
+  .ac-t b{font-size:17px}
+  .ac small{font-size:11px}
+}
