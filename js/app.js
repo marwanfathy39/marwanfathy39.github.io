@@ -24,7 +24,7 @@ function split(el, parts) {
 
 /* ================= main page ================= */
 const featured = () => P.filter(p => p.featured !== false);
-const isoList = () => featured().filter(p => p.iso !== false).map(p => ({ p, src: `img/${p.slug}/iso.webp` }));
+const isoList = () => featured().filter(p => p.iso !== false && p.isoHome !== false).map(p => ({ p, src: `img/${p.slug}/iso.webp` }));
 // opening collage, built from the data: the main project's picture first, then each
 // project's "collage" pictures in turn (first picture of every project, then the second...)
 const collageImgs = () => {
@@ -474,8 +474,8 @@ function projectHTML(p) {
   if (p.beforeAfter) html += `
   <section class="p-sec">
     <div class="jr-head"><div data-r>${h2("", lp.before)}</div><p class="lead" data-r>${esc(c.beforeIntro || "")}</p></div>
-    <div class="ba-wrap">${p.beforeAfter.map((b, i) => `<div data-r style="--d:${i * 100}">
-      <div class="ba" style="--x:50%"><img src="${base}${esc(b.after)}" alt="" loading="lazy"><img class="bef" src="${base}${esc(b.before)}" alt="" loading="lazy">
+    <div class="ba-wrap" style="--n:${Math.min(4, p.beforeAfter.length)}">${p.beforeAfter.map((b, i) => `<div data-r style="--d:${i * 100}">
+      <div class="ba" style="--x:50%${p.baRatio ? `;aspect-ratio:${esc(p.baRatio)}` : ""}"><img src="${base}${esc(b.after)}" alt="" loading="lazy"><img class="bef" src="${base}${esc(b.before)}" alt="" loading="lazy">
       <i class="hd"></i><span class="tg b">${esc(lp.beforeL)}</span><span class="tg a">${esc(lp.afterL)}</span>
       <input type="range" min="0" max="100" value="50" aria-label="${esc(lp.drag)}"></div>
       <div class="ba-cap"><h3>${pad(i + 1)} ${esc(b[lang][0])}</h3><p>${esc(b[lang][1])}</p></div></div>`).join("")}</div>
@@ -488,7 +488,7 @@ function projectHTML(p) {
   </section>`;
   if (c.sheetTitles?.length) html += `
   <section class="p-sec sheets-sec grid-bg">
-    <div class="sh-head"><div data-r>${h2("", lp.drawings)}<p>${esc(lp.drawingsNote)}</p></div>
+    <div class="sh-head"><div data-r>${h2("", c.drawings || lp.drawings)}<p>${esc(c.drawingsNote || lp.drawingsNote)}</p></div>
       <div class="sh-nav"><button class="prev" type="button" aria-label="${esc(lp.prev)}"><span class="arrow"></span></button><button class="next" type="button" aria-label="${esc(lp.nextS)}"><span class="arrow"></span></button></div></div>
     <div class="sheets">${c.sheetTitles.map((s, i) => `<figure data-lb="sheets" data-i="${i}"><div class="sp"><img src="${base}s${pad(i + 1)}-t.webp" alt="${esc(s)}" loading="lazy"></div><figcaption><b>${pad(i + 1)}</b><span>${esc(s)}</span></figcaption></figure>`).join("")}</div>
   </section>`;
@@ -514,7 +514,7 @@ function projectHTML(p) {
     const media = p.video.type === "file"
       ? `<video src="${esc(p.video.src)}"${p.video.poster ? ` poster="${esc(p.video.poster)}"` : ""} controls playsinline muted preload="none" title="${esc(c.title)}"></video>`
       : `<iframe src="${src}" title="${esc(c.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    html += `<section class="p-sec"><div data-r>${h2("", lp.video)}</div><div class="video" data-r>${media}</div></section>`;
+    html += `<section class="p-sec"><div data-r>${h2("", lp.video)}</div><div class="video${p.video.tall ? " tall" : ""}" data-r>${media}</div></section>`;
   }
   html += `<a class="nextp" href="#${esc(nx.slug)}" data-next="1"><img src="img/${esc(nx.slug)}/hero-m.webp" alt="" loading="lazy"><div class="in"><span class="k">${esc(lp.next)} · ${esc(nx.num)}</span><h2>${esc(nc.title)} <span class="arrow"></span></h2></div></a>`;
   return html;

@@ -308,5 +308,75 @@ window.PROJECTS = [
     materials: [["قشرة بلوط","واجهة الكاونتر وأسطح الطاولات"],["تيرازو","سطح الكاونتر"],["نحاس مصقول","قاعدة الكاونتر والشعار وإضاءات اللوحات"],["دهان توتي لامع","اللافتة وإطارات الكراسي وماكينة القهوة"],["لياسة بملمس","الجدران وخلفية الجداريات"],["بورسلان","الأرضية"],["شبك أسود","حامل النباتات وإطارات الرفوف"],["زجاج شفاف","حواجز الطعام والواجهة"]],
     sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","السقف والإضاءة","الواجهات الرئيسية","تفصيلة: كاونتر الخدمة","الهوية والجداريات","المتجر ثلاثي الأبعاد","الخامات والتشطيبات"]
   }
+},
+{
+  slug: "villa-2", featured: true, collage: ["hero-m.webp", "g13-t.webp"], num: "06", accent: "#8A5A3C", year: "2025", area: "74",
+  gallery: 18, sheets: 5,
+  video: { type: "file", src: "video/villa-2-reel.mp4", poster: "video/villa-2-reel.webp", tall: true },   /* silent upright reel, hosted with the site */
+  iso: ["top.webp"], isoHome: false,   /* rendered top view shown on its page; left out of the home 3D strip */
+  baRatio: "3/4",                      /* before shots are upright phone frames */
+  beforeAfter: [
+    { before: "before1.webp", after: "after1.webp", en: ["The stair","Raw concrete flights became lit treads on a white marble plinth, with a small garden below."], ar: ["الدرج","تحولت درجات الخرسانة الخام إلى درجات مضاءة فوق قاعدة من الرخام الأبيض، وتحتها حديقة صغيرة."] },
+    { before: "before2.webp", after: "after2.webp", en: ["Lift and hall","A bare lift opening became a walnut door in taupe panels, with the lit stair beyond."], ar: ["المصعد والبهو","تحولت فتحة المصعد العارية إلى باب من خشب الجوز بين ألواح رمادية بنية، ويظهر الدرج المضاء خلفه."] },
+    { before: "before3.webp", after: "after3.webp", en: ["The dining room","A plain end wall became a grid of mirrored openings over a marble sideboard."], ar: ["غرفة الطعام","تحول الجدار الخلفي المصمت إلى شبكة من الفتحات المرآتية فوق بوفيه رخامي."] },
+    { before: "before4.webp", after: "after4.webp", en: ["The living room","A blank wall with sockets became walnut and taupe panels around a backlit marble slab."], ar: ["غرفة المعيشة","تحول جدار فارغ إلى ألواح من الجوز والرمادي البني حول لوح رخامي مضاء من الخلف."] }
+  ],
+  palette: [["#F1EEE8","Marble white","أبيض رخامي"],["#D3C9BD","Greige","رمادي بيج"],["#A79C90","Porcelain grey","رمادي البورسلان"],["#76685F","Taupe","رمادي بني"],["#5B4332","Walnut","جوز"],["#8B4A2B","Cognac","كونياك"],["#8E9A4A","Olive green","أخضر زيتوني"]],
+  en: {
+    title: "Villa 2", tagline: "A balance of white and brown",
+    sector: "Residential", type: "Private villa", location: "Riyadh, KSA",
+    areaText: "74 m², ground floor", client: "Living, dining, stair hall, lift lobby and powder room", clientLabel: "Scope",
+    role: "Concept, layout, interior design and 3D visualisation",
+    tools: "AutoCAD, 3ds Max, Corona Renderer, Unreal Engine",
+    overview: [
+      "The ground floor of a family villa in Riyadh: an L-shaped space of about 74 m² that holds the living room, a dining room for ten, the stair hall, the lift and a powder room. All of them open onto one hall.",
+      "The palette is a balance of white and brown: grey veined floor tiles, taupe and walnut walls, white marble with dark veins and cognac leather. Light is built into the joinery, the stair and the ceiling edges."
+    ],
+    challenge: "Living, dining, the stair and the lift all open onto one L-shaped hall, handed over as a bare white shell.",
+    solution: "Each room is defined by one feature instead of walls: backlit marble in the living room, mirrored openings in the dining room and a lit stair on a marble plinth. Open walnut shelving separates living from dining and keeps the view through.",
+    figures: [["74 m²","ground floor: living, dining, stair hall and powder room"],["10","seats at one oval table under a single line of light"],["3.60 m","finished ceiling, under a 4.00 m slab"]],
+    beforeIntro: "The villa was handed over as a white shell: plastered walls, a bare screed floor and the stair in raw concrete. Everything inside was designed new.",
+    journeyIntro: "Guests enter into the hall, with the stair straight ahead. The dining room opens to one side and the living room sits at the far end of the L, past a screen of shelving, so each room is reached without crossing another.",
+    journey: [
+      ["The hall","A white sculptural console and the lit stair face the door."],
+      ["The stair","Lit treads rise from a white marble plinth, with a small garden beneath."],
+      ["Lift and hall","A walnut lift door and a slim bronze call panel, opposite the dining room."],
+      ["Dining for ten","One line of light over the table, facing a wall of mirrored openings."],
+      ["The divider","Open walnut shelving and a marble column screen the living room."],
+      ["The living room","An L sofa under stacked light rings, in front of backlit marble."]
+    ],
+    materialsIntro: "The mood board set one idea: a balance of white and brown. White marble and ivory fabrics sit against taupe and walnut, on a grey floor. Cognac leather and plants add the warm and green accents.",
+    materials: [["White marble","Living panel, column, plinth and basin"],["Porcelain tiles","Grey, large format, throughout"],["Walnut veneer","Wall panels, doors and shelving"],["Taupe panels","Walls, with lit joints"],["Lit treads","Warm beige stone on the stair"],["Cognac leather","Sling chair and cushions"],["Ivory fabric","The L sofa"],["Grey rug","Under living and dining"]],
+    drawingsNote: "Drawn from the plan and the 3D model. Tap a sheet to view it full size.",
+    sheetTitles: ["Visitor journey","Zoning and circulation","Section A–A","The ground floor from above","Materials and finishes"]
+  },
+  ar: {
+    title: "فيلا 2", tagline: "توازن بين الأبيض والبني",
+    sector: "سكني", type: "فيلا خاصة", location: "الرياض، السعودية",
+    areaText: "74 م²، الطابق الأرضي", client: "المعيشة والطعام وبهو الدرج وردهة المصعد ودورة مياه الضيوف", clientLabel: "نطاق العمل",
+    role: "الفكرة التصميمية، التخطيط، التصميم الداخلي والإظهار ثلاثي الأبعاد",
+    tools: "AutoCAD، 3ds Max، Corona Renderer، Unreal Engine",
+    overview: [
+      "الطابق الأرضي لفيلا عائلية في الرياض: مساحة على شكل حرف L بنحو 74 م² تضم غرفة المعيشة، وغرفة طعام لعشرة أشخاص، وبهو الدرج، والمصعد، ودورة مياه للضيوف، وكلها تنفتح على بهو واحد.",
+      "تقوم الألوان على توازن بين الأبيض والبني: بلاط أرضيات رمادي معرّق، وجدران رمادية بنية ومن خشب الجوز، ورخام أبيض بعروق داكنة، وجلد بلون الكونياك. والإضاءة مدمجة في النجارة والدرج وحواف السقف."
+    ],
+    challenge: "المعيشة والطعام والدرج والمصعد تنفتح كلها على بهو واحد على شكل حرف L، سُلّم على هيكل أبيض خام.",
+    solution: "تتحدد كل غرفة بعنصر واحد بدل الجدران: رخام مضاء من الخلف في المعيشة، وفتحات مرآتية في غرفة الطعام، ودرج مضاء فوق قاعدة رخامية. وتفصل أرفف مفتوحة من الجوز بين المعيشة والطعام مع الإبقاء على امتداد النظر.",
+    figures: [["74","مترًا مربعًا في الطابق الأرضي: المعيشة والطعام وبهو الدرج ودورة مياه الضيوف"],["10","مقاعد حول طاولة بيضاوية واحدة تحت خط ضوء واحد"],["3.60 م","السقف النهائي، أسفل سقف خرساني على 4.00 م"]],
+    beforeIntro: "سُلّمت الفيلا هيكلًا أبيض: جدران ملساء، وأرضية خرسانية عارية، ودرج من الخرسانة الخام. وصُمم كل ما في الداخل من جديد.",
+    journeyIntro: "يدخل الضيوف إلى البهو والدرج أمامهم مباشرة. تنفتح غرفة الطعام على جانب، وتقع غرفة المعيشة في نهاية الحرف L خلف حاجز من الأرفف، فيُصل إلى كل غرفة دون المرور بأخرى.",
+    journey: [
+      ["البهو","كونسول أبيض منحوت والدرج المضاء في مواجهة الباب."],
+      ["الدرج","درجات مضاءة ترتفع من قاعدة من الرخام الأبيض، وتحتها حديقة صغيرة."],
+      ["المصعد والبهو","باب مصعد من خشب الجوز ولوحة استدعاء نحاسية رفيعة، مقابل غرفة الطعام."],
+      ["طعام لعشرة","خط ضوء واحد فوق الطاولة، أمام جدار من الفتحات المرآتية."],
+      ["الفاصل","أرفف مفتوحة من الجوز وعمود رخامي تحجب غرفة المعيشة."],
+      ["غرفة المعيشة","كنبة على شكل L تحت حلقات ضوء متراكبة، أمام رخام مضاء من الخلف."]
+    ],
+    materialsIntro: "حددت لوحة الإلهام فكرة واحدة: التوازن بين الأبيض والبني. الرخام الأبيض والأقمشة العاجية أمام الرمادي البني والجوز، فوق أرضية رمادية. ويضيف الجلد بلون الكونياك والنباتات لمسات الدفء والخضرة.",
+    materials: [["رخام أبيض","لوح المعيشة والعمود والقاعدة والمغسلة"],["بلاط بورسلان","رمادي بمقاس كبير في كل المساحة"],["قشرة خشب الجوز","ألواح الجدران والأبواب والأرفف"],["ألواح رمادية بنية","الجدران بفواصل مضاءة"],["درجات مضاءة","حجر بيج دافئ على الدرج"],["جلد كونياك","الكرسي المعلق والوسائد"],["قماش عاجي","الكنبة على شكل L"],["سجاد رمادي","تحت المعيشة والطعام"]],
+    drawings: "من الرسومات", drawingsNote: "مبنية على المسقط والنموذج ثلاثي الأبعاد. اضغط على أي لوحة لعرضها كاملة.",
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","القطاع A–A","الطابق الأرضي من أعلى","الخامات والتشطيبات"]
+  }
 }
 ];
