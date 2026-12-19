@@ -19,7 +19,7 @@ window.SITE = {
     mqLine: "Designed on screen, drawn for site.", mqHint: "Scroll", style: { mode: "Mode", light: "Light", dark: "Dark", fun: "Fun", type: "Typeface", open: "Style" }, badge: "Marwan Fathy · Interior design · 3D visualisation · ", allTitle: "All projects", allFilter: "All", openP: "Open",
     seeWork: "See the work", getInTouch: "Get in touch",
     stmtNote: "Concept, space planning, 3D visualisation and shop drawings, handled by one designer, so nothing is lost between the render and the site.",
-    nav: { work: "Work", about: "About", contact: "Contact", pdf: "Download PDF", pdfShort: "PDF", dark: "Dark", light: "Light", lang: "عربي" },
+    nav: { work: "Work", about: "About", contact: "Contact", pdf: "Portfolio PDF", pdfShort: "PDF", dark: "Dark", light: "Light", lang: "عربي" },
     role: "Senior interior designer & 3D visualiser",
     first: "Marwan", last: "Fathy",
     line: "Spaces, drawn to be built.",
@@ -46,7 +46,7 @@ window.SITE = {
     sectorsTitle: "Sectors", sectors: ["Hospitality","Retail","Workplace","Residential"],
     contactTitle: ["Thank you", "for your time."],
     contactIntro: "For new projects, roles or collaborations, the quickest way to reach me is WhatsApp or email.",
-    whatsappLabel: "WhatsApp", emailLabel: "Email", behanceLabel: "Behance", pdfLabel: "Download the portfolio (PDF)",
+    whatsappLabel: "WhatsApp", emailLabel: "Email", behanceLabel: "Behance", pdfLabel: "Download the portfolio (PDF)", pdfEn: "Portfolio PDF · English", pdfAr: "Portfolio PDF · Arabic",
     copy: "Copy", copied: "Copied",
     footer: "Marwan Fathy · Portfolio 2026",
     p: {
@@ -94,7 +94,7 @@ window.SITE = {
     sectorsTitle: "القطاعات", sectors: ["الضيافة","التجزئة","المكاتب","السكني"],
     contactTitle: ["شكرًا", "لوقتك."],
     contactIntro: "للمشاريع الجديدة أو فرص العمل أو التعاون، يسعدني تواصلك مباشرة عبر واتساب أو البريد الإلكتروني.",
-    whatsappLabel: "واتساب", emailLabel: "البريد الإلكتروني", behanceLabel: "بيهانس", pdfLabel: "تحميل ملف الأعمال (PDF)",
+    whatsappLabel: "واتساب", emailLabel: "البريد الإلكتروني", behanceLabel: "بيهانس", pdfLabel: "تحميل ملف الأعمال (PDF)", pdfEn: "ملف الأعمال · بالإنجليزية", pdfAr: "ملف الأعمال · بالعربية",
     copy: "نسخ", copied: "تم النسخ",
     footer: "مروان فتحي · ملف الأعمال 2026",
     p: {

@@ -82,8 +82,7 @@ function renderMain() {
   $("#mqLabel").textContent = `${t.first} ${t.last}`;
   if (!$("#mqTicks").childElementCount) $("#mqTicks").innerHTML = Array.from({ length: 120 }, (_, i) => { const a = i * 3 * Math.PI / 180, r1 = 430, r2 = i % 10 ? 442 : 456; return `<line x1="${(Math.cos(a) * r1).toFixed(1)}" y1="${(Math.sin(a) * r1).toFixed(1)}" x2="${(Math.cos(a) * r2).toFixed(1)}" y2="${(Math.sin(a) * r2).toFixed(1)}"/>`; }).join("");
   mqIdx = -1;
-  const pdf = S.pdf[lang] || S.pdf.en;
-  $$(".pdf-link").forEach(a => a.href = pdf);
+  $$(".pdfopt").forEach(a => a.href = S.pdf[a.dataset.pdf] || S.pdf.en);
   if (typeof styleUI === "function" && window.__styleReady) styleUI();
 
   $("#cCards").innerHTML = collageImgs().map((c, i) => `<a class="c-card${i ? "" : " main"}" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><img src="${esc(c.src)}" alt="" ${i ? 'loading="lazy"' : ""}></a>`).join("");
@@ -125,9 +124,9 @@ function renderMain() {
       <div class="row"><span class="k">${esc(k)}</span>${copy ? `<button class="copy" type="button" data-copy="${esc(copy)}">${esc(t.copy)}</button>` : ""}</div>
       <a class="v" href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>
       <a href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(k)}"><span class="arrow"></span></a></div>`).join("");
-  let btn = $(".pdfbtn");
-  if (!btn) { btn = document.createElement("a"); btn.className = "pill pdfbtn"; btn.target = "_blank"; btn.rel = "noopener"; $("#contact").append(btn); }
-  btn.href = pdf; btn.textContent = t.pdfLabel;
+  let pbox = $(".pdfbtns");
+  if (!pbox) { pbox = document.createElement("div"); pbox.className = "pdfbtns"; $("#contact").append(pbox); }
+  pbox.innerHTML = ["en", "ar"].filter(k => S.pdf[k]).map(k => `<a class="pill pdfbtn" href="${esc(S.pdf[k])}" target="_blank" rel="noopener"><span>${esc(k === "en" ? t.pdfEn : t.pdfAr)}</span><i class="dl" aria-hidden="true"></i></a>`).join("");
   watch(document);
   kick();
 }
@@ -194,7 +193,11 @@ panel.addEventListener("click", e => {
   if (t) setTheme(t.dataset.themeSet);
   if (f) setFont(f.dataset.fontSet);
 });
-document.addEventListener("click", () => { panel.classList.remove("open"); tbtn.setAttribute("aria-expanded", "false"); });
+const ppanel = $("#pdfPanel"), pbtn = $("#pdfBtn");
+pbtn.addEventListener("click", e => { e.stopPropagation(); panel.classList.remove("open"); tbtn.setAttribute("aria-expanded", "false"); const o = !ppanel.classList.contains("open"); ppanel.classList.toggle("open", o); pbtn.setAttribute("aria-expanded", o); });
+ppanel.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest(".pdfopt")) setTimeout(() => { ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); }, 150); });
+tbtn.addEventListener("click", () => { ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); });
+document.addEventListener("click", () => { panel.classList.remove("open"); tbtn.setAttribute("aria-expanded", "false"); ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); });
 
 /* ================= reveal on scroll ================= */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });

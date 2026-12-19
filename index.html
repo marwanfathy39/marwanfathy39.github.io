@@ -27,7 +27,13 @@
     <a href="#contact" data-t="nav.contact"></a>
   </nav>
   <div class="tools">
-    <a class="pill ghost pdf-link" target="_blank" rel="noopener"><span class="lg" data-t="nav.pdf"></span><span class="sm" data-t="nav.pdfShort"></span></a>
+    <div class="style-wrap pdf-wrap">
+      <button class="pill ghost pdf-link" id="pdfBtn" type="button" aria-expanded="false" aria-controls="pdfPanel"><span class="lg" data-t="nav.pdf"></span><span class="sm" data-t="nav.pdfShort"></span><span class="caret" aria-hidden="true"></span></button>
+      <div class="stylepanel pdfpanel" id="pdfPanel">
+        <a class="pdfopt" data-pdf="en" target="_blank" rel="noopener"><b>English</b><span>PDF · 17 MB</span><i class="dl" aria-hidden="true"></i></a>
+        <a class="pdfopt" data-pdf="ar" target="_blank" rel="noopener" lang="ar" dir="rtl"><b>العربية</b><span>PDF · 17 MB</span><i class="dl" aria-hidden="true"></i></a>
+      </div>
+    </div>
     <div class="style-wrap">
       <button class="themebtn" id="themeBtn" type="button" aria-expanded="false" aria-controls="stylePanel"><i></i></button>
       <div class="stylepanel" id="stylePanel" role="dialog">
