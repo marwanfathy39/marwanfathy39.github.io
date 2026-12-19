@@ -378,14 +378,14 @@ function scenes(y, vw, vh) {
       if (k < n) { $("#mqImg").src = mqSeq[k].src; $("#mqName").textContent = pr(mqSeq[k].p).title; $("#mqCount").textContent = `${pad(k + 1)} / ${pad(n)}`; }
       mq.classList.toggle("final", k >= n);
     }
-    // size: starts already at the size the 6th photo used to have, so the first photos are readable, then grows to the full screen
-    const g = clamp(p / .86), e = .18 + .82 * g * g * (1.6 - .6 * g);
-    const d0 = 14, W = d0 + (vw - d0) * e, Hh = d0 + (vh - d0) * Math.pow(e, 1.15);
-    const sc = W / vw, cut = Math.max(0, (vh - Hh / sc) / 2);
+    // size: starts as a circle just inside the smallest drafting ring of the background, then grows to the full screen
+    const g = clamp(p / .86), e = g * g * (1.6 - .6 * g);
+    const d0 = .88 * 180 * Math.max(vw, vh) * 1.2 / 1000, W = d0 + (vw - d0) * Math.pow(e, vw > vh ? 1.6 : 1.1), Hh = d0 + (vh - d0) * Math.pow(e, vh > vw ? 1.6 : 1.1);   // the longer side waits, so it stays round longer
+    const sc = Math.max(W / vw, Hh / vh), cut = Math.max(0, (vh - Hh / sc) / 2), cutX = Math.max(0, (vw - W / sc) / 2);
     const rad = (Math.min(W, Hh) / 2) * Math.pow(1 - e, 1.6) / sc;
     const pic = $("#mqPic");
     pic.style.transform = `scale(${sc.toFixed(5)})`;
-    pic.style.clipPath = `inset(${cut.toFixed(1)}px 0 ${cut.toFixed(1)}px 0 round ${rad.toFixed(1)}px)`;
+    pic.style.clipPath = `inset(${cut.toFixed(1)}px ${cutX.toFixed(1)}px round ${rad.toFixed(1)}px)`;
     $("#mqBg").style.transform = `scale(${(1 + p * .9).toFixed(4)}) rotate(${(p * 40).toFixed(2)}deg)`;
     mq.classList.toggle("open", p > .9);
     mq.classList.toggle("moved", p > .02);
