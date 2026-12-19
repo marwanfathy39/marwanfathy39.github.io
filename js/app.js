@@ -134,72 +134,61 @@ function renderMain() {
 }
 
 /* ================= all projects: type filter + index ================= */
-/* ---------- all projects: a deck of cards per category ----------
-   desktop: the deck deals into a fan; hover spreads it into a row (overlapping when there are many)
-   phone / tablet: the cards deal into a swipeable row */
-const deck = $("#deck");
-let deckHover = false, deckSeen = false, deckTimer = 0;
-const deckTouch = () => matchMedia("(max-width:820px), (hover:none)").matches;
-function layoutDeck(state) {
-  const cards = $$(".dk", deck), n = cards.length; if (!n) return;
-  const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
-  if (deckTouch()) {
-    const w = cards[0].offsetWidth + 14;
-    cards.forEach((c, i) => {
-      c.style.zIndex = n - i;
-      c.style.transform = state === "stack" ? `translate3d(${(-i * w * rtl).toFixed(1)}px,0,0) rotate(${((i % 3) - 1) * 2.5}deg)` : "";
-    });
-    return;
-  }
-  const cw = deck.clientWidth, W = cards[0].offsetWidth, mid = (n - 1) / 2;
-  let sx = 0, rot = 0, lift = 0;
-  if (state === "fan") { const fw = Math.min(cw * .62, W + (n - 1) * W * .5); sx = n > 1 ? (fw - W) / (n - 1) : 0; rot = Math.min(7, 34 / n); lift = 3; }
-  if (state === "spread") { const gap = 22; sx = n * W + (n - 1) * gap <= cw ? W + gap : (cw - W) / Math.max(1, n - 1); }
-  cards.forEach((c, i) => {
-    const d = i - mid;
-    c.style.zIndex = state === "fan" ? 40 - Math.round(Math.abs(d) * 2) : i + 1;
-    c.style.transform = state === "stack"
-      ? `translate3d(${(d * 3).toFixed(1)}px,${(Math.abs(d) * 2).toFixed(1)}px,0) rotate(${(((i * 37) % 7) - 3) * 1.2}deg)`
-      : `translate3d(${(d * sx * rtl).toFixed(1)}px,${(d * d * lift).toFixed(1)}px,0) rotate(${(d * rot * rtl).toFixed(2)}deg)`;
-  });
-}
-const deckState = () => !deckSeen ? "stack" : deckTouch() ? "row" : deckHover ? "spread" : "fan";
-function deal() {
-  deck.classList.add("dealing"); clearTimeout(deckTimer);
-  layoutDeck(deckState());
-  deckTimer = setTimeout(() => deck.classList.remove("dealing"), 900 + $$(".dk", deck).length * 55);
-}
+/* ---------- all projects: a slim "archive" strip that pulls down a full-screen drawer ----------
+   strip on the page: title, count, a stack of small round pictures and one clear button
+   drawer: categories (big words on desktop, chips on phones) + a picture grid of every project */
+const arch = $("#arch"), archGrid = $("#archGrid"), archOpenBtn = $("#archOpen");
+const plural = n => lang !== "ar" ? (n === 1 ? "project" : "projects") : n === 1 ? "مشروع واحد" : n === 2 ? "مشروعان" : n <= 10 ? "مشاريع" : "مشروعًا";
+const pluralS = n => lang !== "ar" ? (n === 1 ? "sector" : "sectors") : n === 1 ? "قطاع واحد" : n === 2 ? "قطاعان" : n <= 10 ? "قطاعات" : "قطاعًا";
+const cnt = (n, f) => (lang === "ar" && n <= 2) ? f(n) : `${n} ${f(n)}`;
 function renderIndex(anim) {
   const t = L(), secs = [...new Set(P.map(sectorKey))];
   if (filter !== "all" && !secs.includes(filter)) filter = "all";
   const label = k => pr(P.find(p => sectorKey(p) === k)).sector;
+  // strip
+  $("#archMeta").textContent = `${cnt(P.length, plural)} · ${cnt(secs.length, pluralS)}`;
+  $("#archStack").innerHTML = P.slice(0, 6).map((p, i) => `<i style="--i:${i}"><img src="img/${esc(p.slug)}/hero-m.webp" alt="" loading="lazy" decoding="async"></i>`).join("") + (P.length > 6 ? `<i class="more" style="--i:6">+${P.length - 6}</i>` : "");
+  // drawer
   $("#filters").innerHTML = [["all", t.allFilter, P.length], ...secs.map(k => [k, label(k), P.filter(p => sectorKey(p) === k).length])]
-    .map(([k, l, n]) => `<button type="button" role="tab" data-f="${esc(k)}" aria-selected="${k === filter}">${esc(l)}<sup>${n}</sup></button>`).join("");
+    .map(([k, l, n]) => `<button type="button" role="tab" data-f="${esc(k)}" aria-selected="${k === filter}"><span>${esc(l)}</span><sup>${n}</sup></button>`).join("");
   const list = P.filter(p => filter === "all" || sectorKey(p) === filter);
   const build = () => {
-    deck.innerHTML = list.map((p, i) => {
+    archGrid.innerHTML = list.map((p, i) => {
       const c = pr(p);
-      return `<a class="dk" href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" style="--pa:${esc(p.accent)};--i:${i}">
+      return `<a class="ac" href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" style="--pa:${esc(p.accent)};--i:${i}">
         <span class="frame"><img src="img/${esc(p.slug)}/hero-m.webp" alt="${esc(c.title)}" loading="lazy" decoding="async"></span>
-        <span class="dk-n">${esc(p.num)}</span><span class="dk-s">${esc(c.sector)}</span>
-        <span class="dk-t"><b>${esc(c.title)}</b><small>${esc(c.type)} · ${esc(p.year)}</small></span></a>`;
+        <span class="ac-t"><span class="ac-n">${esc(p.num)}</span><b>${esc(c.title)}</b><span class="arrow"></span></span>
+        <small>${esc(c.type)} · ${esc(c.location)} · ${esc(p.year)}</small></a>`;
     }).join("");
-    deck.scrollLeft = 0;
-    layoutDeck("stack");
-    if (deckSeen) requestAnimationFrame(() => requestAnimationFrame(deal));
+    archGrid.classList.remove("out"); archGrid.classList.add("in");
   };
-  if (anim && deck.children.length && deckSeen) { layoutDeck("stack"); setTimeout(build, 420); } else build();
+  if (anim) { archGrid.classList.add("out"); archGrid.classList.remove("in"); setTimeout(build, 260); } else build();
 }
 $("#filters").addEventListener("click", e => {
   const b = e.target.closest("[data-f]"); if (!b || b.dataset.f === filter) return;
   filter = b.dataset.f; renderIndex(true);
 });
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !deckSeen) { deckSeen = true; deal(); } }), { threshold: .3 }).observe(deck);
-deck.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !deckTouch()) { deckHover = true; layoutDeck(deckState()); } });
-deck.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !deckTouch()) { deckHover = false; layoutDeck(deckState()); } });
-deck.addEventListener("focusin", () => { if (!deckTouch()) { deckHover = true; layoutDeck(deckState()); } });
-deck.addEventListener("focusout", () => { if (!deckTouch() && !deck.matches(":hover")) { deckHover = false; layoutDeck(deckState()); } });
-addEventListener("resize", () => layoutDeck(deckState()));
+let archFrom = null;
+function openArch() {
+  archFrom = document.activeElement;
+  arch.hidden = false; document.body.classList.add("lock");
+  $("#archScroll").scrollTop = 0;
+  archGrid.classList.remove("in");
+  requestAnimationFrame(() => requestAnimationFrame(() => { arch.classList.add("open"); archGrid.classList.add("in"); }));
+  setTimeout(() => $("#archClose").focus({ preventScroll: true }), 300);
+}
+function closeArch(instant) {
+  if (arch.hidden) return;
+  arch.classList.remove("open");
+  const done = () => { arch.hidden = true; if (!projOpen) document.body.classList.remove("lock"); };
+  if (instant) { arch.classList.add("snap"); done(); requestAnimationFrame(() => arch.classList.remove("snap")); }
+  else { setTimeout(done, 650); archFrom?.focus?.({ preventScroll: true }); }
+}
+archOpenBtn.addEventListener("click", openArch);
+$("#archClose").addEventListener("click", () => closeArch());
+arch.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeArch(); } });
+// a picture in the drawer opens its project; the drawer steps aside right after the card has been measured
+archGrid.addEventListener("click", e => { if (e.target.closest("a[data-slug]")) setTimeout(() => closeArch(true), 60); });
 
 /* photo section: load its small pictures only when it gets close */
 new IntersectionObserver(es => es.forEach(e => {

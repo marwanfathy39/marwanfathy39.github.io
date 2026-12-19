@@ -89,9 +89,11 @@
     </div>
     <div class="stack" id="cards"></div>
     <div class="all" id="all">
-      <div class="all-head"><h3 class="all-title" data-t="allTitle"></h3><div class="filters" id="filters" role="tablist"></div></div>
-      <div class="deck" id="deck"></div>
-      <p class="deck-hint"><span class="hv" data-t="deckHover"></span><span class="sw" data-t="deckSwipe"></span></p>
+      <button class="arch-open" id="archOpen" type="button" aria-haspopup="dialog" aria-controls="arch">
+        <span class="ao-l"><span class="label" data-t="archLabel"></span><span class="all-title" data-t="allTitle"></span><span class="ao-meta" id="archMeta"></span></span>
+        <span class="ao-stack" id="archStack" aria-hidden="true"></span>
+        <span class="ao-btn"><span data-t="archOpen"></span><i class="ao-arrow" aria-hidden="true"></i></span>
+      </button>
     </div>
   </section>
 
@@ -145,6 +147,16 @@
 <footer class="foot"><span class="mf">MF</span><span data-t="footer"></span></footer>
 
 <!-- project view, filled by script -->
+<div class="arch" id="arch" role="dialog" aria-modal="true" aria-labelledby="archTitle" hidden>
+  <div class="arch-in" id="archScroll">
+    <header class="arch-head"><div><span class="label" data-t="archLabel"></span><h2 class="arch-title" id="archTitle" data-t="allTitle"></h2></div>
+      <button class="arch-x" id="archClose" type="button"><span data-t="p.close"></span><i aria-hidden="true"></i></button></header>
+    <div class="arch-body">
+      <nav class="arch-cats filters" id="filters" role="tablist"></nav>
+      <div class="arch-grid" id="archGrid"></div>
+    </div>
+  </div>
+</div>
 <div class="project" id="project" aria-hidden="true" role="dialog" aria-modal="true">
   <div class="project-scroll" id="projectScroll"></div>
   <div class="pbar">
