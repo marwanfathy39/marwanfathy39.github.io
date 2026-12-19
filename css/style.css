@@ -994,3 +994,9 @@ html[dir=rtl] .l2l:not(.port) .l2l-photo::after{background:linear-gradient(270de
 /* v14: the light film over the final image */
 .l2l-photo iframe{position:absolute;top:50%;left:50%;width:var(--fw,100%);height:var(--fh,100%);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .l2l-photo iframe.on{opacity:1}
+/* v14.6: on phones the stage fills the space under the steps, edge to edge; the final photo keeps a 4:5-ish frame */
+.l2l.port .l2l-stage{inset-inline:0}
+.l2l.port .l2l-photo{inset-inline:var(--pad)}
+.l2l.port .l2l-stage{overflow:hidden}
+.l2l-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.l2l-photo video.on{opacity:1}

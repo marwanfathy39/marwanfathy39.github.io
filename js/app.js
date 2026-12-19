@@ -258,6 +258,13 @@ function sizeL2l(sec, vw, vh) {
   sec.classList.toggle("port", port);
   const want = vw < vh ? o.port : o.land;
   if (!im.getAttribute("src") || !im.getAttribute("src").endsWith(want)) im.src = want;
+  // on phones the picture area starts below the title and steps, whatever the screen height, so they never overlap
+  const stg = $("#l2lStage");
+  if (port) {
+    const tb = $(".l2l-text", sec).getBoundingClientRect().bottom - sec.querySelector(".pin").getBoundingClientRect().top;
+    stg.style.top = Math.round(tb + 14) + "px"; const pr2 = sec.querySelector(".pin").getBoundingClientRect(), gd = $(".c-guide", sec).getBoundingClientRect();
+    stg.style.bottom = Math.round(Math.max(86, pr2.bottom - gd.top + 10)) + "px"; stg.style.height = "auto";
+  } else stg.style.top = stg.style.bottom = stg.style.height = "";
   fitCanvas();
   const box = $(".l2l-photo", sec);   // size the film to cover its box, like object-fit: cover
   box.style.setProperty("--fw", Math.ceil(Math.max(box.offsetWidth, box.offsetHeight * 16 / 9)) + "px");
@@ -265,13 +272,15 @@ function sizeL2l(sec, vw, vh) {
 }
 // the film is only fetched once the final image starts to show, and fades in once it is playing
 function startFilm() {
-  const id = S.lineToLight.film, box = $(".l2l-photo");
-  if (!id || box.querySelector("iframe")) return;
-  const f = document.createElement("iframe");
-  f.src = `https://player.vimeo.com/video/${encodeURIComponent(id)}?background=1&quality=1080p&autoplay=1&muted=1&loop=1&autopause=0&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
-  f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = ""; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-  f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 3500));
-  box.appendChild(f);
+  const film = S.lineToLight.film, box = $(".l2l-photo");
+  if (!film || box.querySelector("video")) return;
+  const v = document.createElement("video");
+  v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+  v.src = innerWidth < innerHeight ? film.port : film.land;
+  v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+  box.appendChild(v);
+  v.play?.().catch(() => {});
 }
 // the canvas buffer always follows the canvas's own layout size (not its scaled size), so drawings are never squashed
 function fitCanvas() {
@@ -329,7 +338,7 @@ function scenes(y, vw, vh) {
     else drawSeq("F", Math.min(NF - 1, Math.round(m * (NF - 1))), 0);
     const cv = $("#l2lCv"), ph = $(".l2l-photo", ll);
     cv.style.opacity = (1 - b).toFixed(3);
-    cv.style.transform = `scale(${((ll.classList.contains("port") ? 1.22 : 1) + b * .35).toFixed(4)})`;
+    cv.style.transform = `scale(${(1 + b * .35).toFixed(4)})`;
     ph.style.opacity = b.toFixed(3);
     ph.firstElementChild.style.transform = `scale(${(1.2 - b * .2).toFixed(4)})`;
     const st = b > .5 ? 2 : p > .34 ? 1 : 0;
