@@ -11,7 +11,9 @@ window.SITE = {
   collageOpen: { land: "img/villa-g/open.webp", port: "img/villa-g/open-p.webp" },
   // "From line to light": one space shown as its plan, its 3D model and its final image
   // the plan is drawn as one sketch, rises into the 3D model (frames rendered from the project's model), then the final image
-  lineToLight: { slug: "villa-g", seq: "img/villa-g/seq/", lines: 12, frames: 18, photo: { land: "img/villa-g/fin.webp", port: "img/villa-g/fin-p.webp" } },
+  lineToLight: { slug: "villa-g", seq: "img/villa-g/seq/", lines: 12, frames: 18, photo: { land: "img/villa-g/fin.webp", port: "img/villa-g/fin-p.webp" },
+    // the light over the tree changing: a silent loop over the final image (Vimeo id)
+    film: "943396317" },
   /* the growing photo section ends on this picture (project folder / gallery number) */
   mqEnd: "villa-g/g06",
   pdf: { en: "files/Marwan-Fathy-Portfolio.pdf", ar: "files/Marwan-Fathy-Portfolio-AR.pdf" },

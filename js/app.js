@@ -260,6 +260,19 @@ function sizeL2l(sec, vw, vh) {
   if (!im.getAttribute("src") || !im.getAttribute("src").endsWith(want)) im.src = want;
   const cv = $("#l2lCv"), r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); seqKey = "";
+  const box = $(".l2l-photo", sec);   // size the film to cover its box, like object-fit: cover
+  box.style.setProperty("--fw", Math.ceil(Math.max(box.offsetWidth, box.offsetHeight * 16 / 9)) + "px");
+  box.style.setProperty("--fh", Math.ceil(Math.max(box.offsetHeight, box.offsetWidth * 9 / 16)) + "px");
+}
+// the film is only fetched once the final image starts to show, and fades in once it is playing
+function startFilm() {
+  const id = S.lineToLight.film, box = $(".l2l-photo");
+  if (!id || box.querySelector("iframe")) return;
+  const f = document.createElement("iframe");
+  f.src = `https://player.vimeo.com/video/${encodeURIComponent(id)}?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
+  f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = ""; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+  f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 1400));
+  box.appendChild(f);
 }
 // frames are fetched once, the first time the section comes near; lines first, so the sketch can start straight away
 const SEQ = { L: [], F: [], asked: false };
@@ -314,6 +327,7 @@ function scenes(y, vw, vh) {
     const st = b > .5 ? 2 : p > .34 ? 1 : 0;
     if (st !== l2lStep) { l2lStep = st; $$("#l2lSteps li").forEach((li, i) => li.classList.toggle("on", i === st)); }
     ll.classList.toggle("lit", b > .5);
+    if (b > .2) startFilm();
     ll.classList.toggle("done", p > .82);
     $("#cRing").style.strokeDashoffset = (100 - clamp(p / .82) * 100).toFixed(2);
   }
@@ -479,7 +493,7 @@ function projectHTML(p) {
   </section>`;
 
   if (p.video && p.video.id) {
-    const src = p.video.type === "vimeo" ? `https://player.vimeo.com/video/${encodeURIComponent(p.video.id)}` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.video.id)}?rel=0`;
+    const src = p.video.type === "vimeo" ? `https://player.vimeo.com/video/${encodeURIComponent(p.video.id)}?muted=1&title=0&byline=0&portrait=0&dnt=1` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.video.id)}?rel=0`;
     html += `<section class="p-sec"><div data-r>${h2("", lp.video)}</div><div class="video" data-r><iframe src="${src}" title="${esc(c.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></section>`;
   }
   html += `<a class="nextp" href="#${esc(nx.slug)}" data-next="1"><img src="img/${esc(nx.slug)}/hero-m.webp" alt="" loading="lazy"><div class="in"><span class="k">${esc(lp.next)} · ${esc(nx.num)}</span><h2>${esc(nc.title)} <span class="arrow"></span></h2></div></a>`;

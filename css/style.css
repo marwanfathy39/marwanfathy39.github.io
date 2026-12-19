@@ -990,3 +990,7 @@ html[dir=rtl] .l2l:not(.port) .l2l-photo::after{background:linear-gradient(270de
 .l2l-cv{width:100%;height:100%;transform-origin:52% 50%}
 .l2l{height:360vh}
 .l2l.port{height:300vh}
+
+/* v14: the light film over the final image */
+.l2l-photo iframe{position:absolute;top:50%;left:50%;width:var(--fw,100%);height:var(--fh,100%);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.l2l-photo iframe.on{opacity:1}
