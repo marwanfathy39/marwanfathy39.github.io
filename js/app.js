@@ -29,10 +29,12 @@ const isoList = () => featured().filter(p => p.iso !== false).map(p => ({ p, src
 // project's "collage" pictures in turn (first picture of every project, then the second...)
 const collageImgs = () => {
   const main = P.find(p => p.slug === S.collageMain) || featured()[0];
-  const out = [{ slug: main.slug, src: `img/${main.slug}/hero-m.webp` }];
+  const port = innerWidth < innerHeight, o = S.collageOpen;
+  const out = [{ slug: main.slug, src: o ? (port ? o.port : o.land) : `img/${main.slug}/hero.webp` }];
+  const small = f => f.replace(/hero-m\.webp$/, "hero-s.webp").replace(/-(t|m)\.webp$/, "-s.webp");
   const lists = P.map(p => ({ p, l: (p.collage || ["hero-m.webp"]).filter(f => !(p === main && f === "hero-m.webp")) }));
   for (let r = 0; out.length < 9 && lists.some(x => x.l[r]); r++)
-    lists.forEach(x => { if (out.length < 9 && x.l[r]) out.push({ slug: x.p.slug, src: `img/${x.p.slug}/${x.l[r]}` }); });
+    lists.forEach(x => { if (out.length < 9 && x.l[r]) out.push({ slug: x.p.slug, src: `img/${x.p.slug}/${small(x.l[r])}` }); });
   return out;
 };
 const sectorKey = p => p.en.sector;
@@ -87,7 +89,8 @@ function renderMain() {
   $$(".pdfopt").forEach(a => a.href = S.pdf[a.dataset.pdf] || S.pdf.en);
   if (typeof styleUI === "function" && window.__styleReady) styleUI();
 
-  $("#cCards").innerHTML = collageImgs().map((c, i) => `<a class="c-card${i ? "" : " main"}" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><img src="${esc(c.src)}" alt="" ${i ? 'loading="lazy"' : ""}></a>`).join("");
+  $("#cCards").innerHTML = collageImgs().map((c, i) => `<a class="c-card${i ? "" : " main"}" href="#${esc(c.slug)}" data-slug="${esc(c.slug)}"><img src="${esc(c.src)}" alt="" decoding="async"></a>`).join("");
+  sizedFor = "";
   const vp = P.find(p => p.slug === S.collageMain) || featured()[0];
   $("#cLabel").textContent = `${pr(vp).title} · ${pr(vp).location} · ${vp.year}`;
   const go = $("#cGo"); go.href = "#" + vp.slug; go.dataset.slug = vp.slug; go.innerHTML = `${esc(t.view)} <span class="arrow"></span>`;
@@ -244,11 +247,22 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 
-let sizedFor = "";
+let sizedFor = "", colFit = null;
+// the main picture is laid out once at its final size and only scaled while scrolling (GPU only, no repaint)
 function sizeCollage(col, vw, vh) {
   sizedFor = vw + "x" + vh;
+  const port = vw < vh, W = vw, H = port ? Math.min(Math.round(vw * 1.25), Math.round(vh * .7)) : vh;
+  colFit = { port, W, H };
+  col.classList.toggle("port", port);
+  const im = $(".c-card.main img", col), o = S.collageOpen, want = o && (port ? o.port : o.land);
+  if (im && want && !im.getAttribute("src").endsWith(want)) im.src = want;
+  col.style.setProperty("--endTop", Math.round(vh / 2 + H / 2 + 18) + "px");
   $$(".c-card", col).forEach((c, i) => {
-    if (i === 0) { Object.assign(c.style, { width: vw + "px", height: vh + "px", borderRadius: "0", transform: "translate3d(-50%,-50%,0)" }); return; }
+    if (i === 0) {
+      const w0 = SCATTER[0][2] * (vw < 800 ? 1.5 : 1) * vw / 100, s0 = w0 / W;
+      Object.assign(c.style, { width: W + "px", height: H + "px", borderRadius: (16 / s0).toFixed(1) + "px" });
+      return;
+    }
     const [, , w0v] = SCATTER[i] || [0, 0, 12, 0]; const w0 = w0v * (vw < 800 ? 1.9 : 1) * vw / 100;
     Object.assign(c.style, { width: w0 + "px", height: w0 * .75 + "px" });
   });
@@ -264,14 +278,12 @@ function scenes(y, vw, vh) {
     const p = prog(col), e = ease(clamp(p / .78));
     if (sizedFor !== vw + "x" + vh) sizeCollage(col, vw, vh);
     $$(".c-card", col).forEach((c, i) => {
-      const [x, yy, w0v, rot] = SCATTER[i] || [0, 0, 12, 0]; const w = w0v * (vw < 800 ? 1.9 : 1);
+      const [x, yy, w0v, rot] = SCATTER[i] || [0, 0, 12, 0]; const w = w0v * (vw < 800 ? (i ? 1.9 : 1.5) : 1);
       if (i === 0) {
-        // full-screen card, cropped with clip-path: no layout work while scrolling
-        const w0 = w * vw / 100, h0 = w0 * .66;
-        const W = w0 + (vw - w0) * e, H = h0 + (vh - h0) * e;
+        const w0 = w * vw / 100, sc = w0 / colFit.W + (1 - w0 / colFit.W) * e;
         const dx = (x * vw / 100) * (1 - e), dy = (yy * vh / 100) * (1 - e);
-        const t = (vh - H) / 2 + dy, b = (vh - H) / 2 - dy, l = (vw - W) / 2 + dx, r = (vw - W) / 2 - dx;
-        c.style.clipPath = `inset(${t.toFixed(1)}px ${r.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round ${(18 * (1 - e)).toFixed(1)}px)`;
+        c.style.transform = `translate3d(-50%,-50%,0) translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+        c.classList.toggle("full", e > .97);
       } else {
         const push = 1 + e * 1.4;
         c.style.opacity = 1 - clamp(e * 1.6);
@@ -280,6 +292,8 @@ function scenes(y, vw, vh) {
     });
     $(".c-title").style.opacity = 1 - clamp(e * 2.2);
     $(".c-end").classList.toggle("on", e > .96);
+    col.classList.toggle("done", e > .9);
+    $("#cRing").style.strokeDashoffset = (100 - clamp(p / .78) * 100).toFixed(2);
   }
 
   // statement words light up
@@ -711,7 +725,15 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {
 
 renderMain();
 window.__styleReady = true; styleUI(); doodles(innerHeight);
-const ready = () => { document.body.classList.add("ready"); kick(); };
+// years of experience on the first screen count up once the page is ready
+function countYrs() {
+  $$(".hero-yrs .ynum").forEach(el => {
+    const to = +el.dataset.to, t0 = performance.now(), d = 1600;
+    const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = 0; setTimeout(() => requestAnimationFrame(step), 700);
+  });
+}
+const ready = () => { document.body.classList.add("ready"); kick(); countYrs(); };
 if (document.readyState === "complete") ready(); else addEventListener("load", ready);
 setTimeout(ready, 1800);
 route(true);

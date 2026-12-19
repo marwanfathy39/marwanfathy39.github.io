@@ -7,6 +7,8 @@ window.SITE = {
   /* PDF downloads. ar: set when the Arabic book is ready, e.g. "files/Marwan-Fathy-Portfolio-AR.pdf" */
   /* the opening collage opens into this project's picture */
   collageMain: "villa-g",
+  // the picture that opens in the opening section: full-resolution landscape, and a 4:5 crop for phones held upright
+  collageOpen: { land: "img/villa-g/open.webp", port: "img/villa-g/open-p.webp" },
   /* the growing photo section ends on this picture (project folder / gallery number) */
   mqEnd: "villa-g/g06",
   pdf: { en: "files/Marwan-Fathy-Portfolio.pdf", ar: "files/Marwan-Fathy-Portfolio-AR.pdf" },
@@ -23,6 +25,7 @@ window.SITE = {
     role: "Senior interior designer & 3D visualiser",
     first: "Marwan", last: "Fathy",
     line: "Spaces, drawn to be built.",
+    yrs: { l1: "Years in interior design", l2: "Concept to shop drawings" },
     sub: "From first concept to the last shop drawing, I design interiors that work on site as well as they do on screen.",
     meta: [["Selected work","2022 – 2026"],["Markets","Saudi Arabia · UAE · Egypt"],["Based in","Alexandria, Egypt"]],
     scroll: "Scroll",
@@ -71,6 +74,7 @@ window.SITE = {
     role: "مصمم داخلي أول ومتخصص في الإظهار ثلاثي الأبعاد",
     first: "مروان", last: "فتحي",
     line: "مساحاتٌ تُرسَم لتُبنى.",
+    yrs: { l1: "سنوات في التصميم الداخلي", l2: "من الفكرة إلى الرسومات التنفيذية" },
     sub: "من الفكرة الأولى إلى آخر رسم تنفيذي، أصمّم مساحات داخلية تُنفَّذ في الموقع بالدقة التي تظهر بها على الشاشة.",
     meta: [["أعمال مختارة","⁦2022 – 2026⁩"],["الأسواق","السعودية · الإمارات · مصر"],["مقيم في","الإسكندرية، مصر"]],
     scroll: "مرّر",
