@@ -378,8 +378,8 @@ function scenes(y, vw, vh) {
       if (k < n) { $("#mqImg").src = mqSeq[k].src; $("#mqName").textContent = pr(mqSeq[k].p).title; $("#mqCount").textContent = `${pad(k + 1)} / ${pad(n)}`; }
       mq.classList.toggle("final", k >= n);
     }
-    // size: from a 14px dot, growing faster and faster, to the full screen
-    const g = clamp(p / .86), e = g * g * (1.6 - .6 * g);
+    // size: starts already at the size the 6th photo used to have, so the first photos are readable, then grows to the full screen
+    const g = clamp(p / .86), e = .18 + .82 * g * g * (1.6 - .6 * g);
     const d0 = 14, W = d0 + (vw - d0) * e, Hh = d0 + (vh - d0) * Math.pow(e, 1.15);
     const sc = W / vw, cut = Math.max(0, (vh - Hh / sc) / 2);
     const rad = (Math.min(W, Hh) / 2) * Math.pow(1 - e, 1.6) / sc;
