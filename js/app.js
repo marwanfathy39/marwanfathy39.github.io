@@ -95,9 +95,6 @@ function renderMain() {
     $("#l2lSteps").innerHTML = t.l2l.steps.map((x, i) => `<li data-i="${i}"><span>${pad(i + 1)}</span>${esc(x)}</li>`).join("");
     $("#l2lCap").textContent = t.l2l.cap;
     const go = $("#cGo"); go.href = "#" + lp.slug; go.dataset.slug = lp.slug; go.innerHTML = `${esc(t.view)} <span class="arrow"></span>`;
-    $("#l2lModel").src = L.model;
-    const plan = $("#l2lPlan");
-    if (!plan.dataset.ok) { plan.dataset.ok = 1; fetch(L.plan).then(r => r.text()).then(svg => { plan.innerHTML = svg; }); }
     l2lFor = "";
   }
 
@@ -257,10 +254,41 @@ let l2lFor = "", l2lStep = -1;
 // sharp picture for the shape of the screen: full-resolution landscape, or the 4:5 crop on an upright phone
 function sizeL2l(sec, vw, vh) {
   l2lFor = vw + "x" + vh;
-  const port = vw < vh || vw <= 820, o = S.collageOpen, im = $("#l2lPhoto");
+  const port = vw < vh || vw <= 820, o = S.lineToLight.photo, im = $("#l2lPhoto");
   sec.classList.toggle("port", port);
-  const want = o ? (vw < vh ? o.port : o.land) : `img/${S.lineToLight.slug}/hero.webp`;
+  const want = vw < vh ? o.port : o.land;
   if (!im.getAttribute("src") || !im.getAttribute("src").endsWith(want)) im.src = want;
+  const cv = $("#l2lCv"), r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); seqKey = "";
+}
+// frames are fetched once, the first time the section comes near; lines first, so the sketch can start straight away
+const SEQ = { L: [], F: [], asked: false };
+function loadSeq(vw) {
+  if (SEQ.asked) return; SEQ.asked = true;
+  const L = S.lineToLight, suf = vw <= 820 ? "-t" : "", get = (n, arr, i) => { const im = new Image(); im.decoding = "async"; im.onload = () => { arr[i] = im; seqKey = ""; }; im.src = `${L.seq}${n}${suf}.webp`; };
+  for (let i = 0; i < L.lines; i++) get("l" + pad(i), SEQ.L, i);
+  for (let i = 0; i < L.frames; i++) get("f" + pad(i), SEQ.F, i);
+}
+let seqKey = "", inkCv = null;
+function drawSeq(kind, i, mix) {
+  const cv = $("#l2lCv"), key = kind + i + ":" + mix.toFixed(2) + ":" + cv.width + document.documentElement.dataset.theme;
+  if (key === seqKey) return; seqKey = key;
+  const c = cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height);
+  const fit = im => { const s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; return [(cv.width - w) / 2, (cv.height - h) / 2, w, h]; };
+  const lines = (im, a) => {           // the sketch frames are plain shapes: paint them in the ink colour of the current mode
+    if (!im) return;
+    inkCv = inkCv || document.createElement("canvas"); inkCv.width = cv.width; inkCv.height = cv.height;
+    const k = inkCv.getContext("2d"); k.globalCompositeOperation = "source-over"; k.clearRect(0, 0, cv.width, cv.height);
+    k.drawImage(im, ...fit(im)); k.globalCompositeOperation = "source-in";
+    k.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#1F2A3A"; k.fillRect(0, 0, cv.width, cv.height);
+    c.globalAlpha = a; c.drawImage(inkCv, 0, 0); c.globalAlpha = 1;
+  };
+  if (kind === "L") lines(SEQ.L[i] || SEQ.L.filter(Boolean).pop(), 1);
+  else {
+    const f = SEQ.F[i] || SEQ.F.slice(0, i).filter(Boolean).pop();
+    if (f) { c.globalAlpha = 1 - mix; c.drawImage(f, ...fit(f)); c.globalAlpha = 1; }
+    if (mix > 0) lines(SEQ.L[SEQ.L.length - 1], mix);
+  }
 }
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 function scenes(y, vw, vh) {
@@ -268,24 +296,26 @@ function scenes(y, vw, vh) {
   const hh = $(".hero").offsetHeight;
   if (y < hh) $(".hero-bg img").style.transform = `translate3d(0,${(y * 0.3).toFixed(1)}px,0) scale(1.02)`;
 
-  // from line to light: the plan draws itself, gives way to the 3D model, then to the final image (opacity + transform only)
+  // from line to light: the plan is sketched as you scroll, rises into the 3D model, then gives way to the final image
   const ll = $("#collage"), lr = ll.getBoundingClientRect();
+  if (lr.top < vh * 2.5 && lr.bottom > 0) loadSeq(vw);
   if (lr.bottom > 0 && lr.top < vh) {
     if (l2lFor !== vw + "x" + vh) sizeL2l(ll, vw, vh);
-    if (lr.top < vh * .55) ll.classList.add("draw");
-    const p = prog(ll), a = ease(seg(p, .26, .42)), b = ease(seg(p, .58, .76));
-    const pl = $("#l2lPlan"), md = $("#l2lModel"), ph = $(".l2l-photo", ll);
-    pl.style.opacity = (1 - a).toFixed(3);
-    pl.style.transform = `scale(${(1 + a * .12).toFixed(4)})`;
-    md.style.opacity = (a * (1 - b)).toFixed(3);
-    md.style.transform = `scale(${(.92 + a * .08 + b * .7).toFixed(4)})`;
+    const p = prog(ll), NL = S.lineToLight.lines, NF = S.lineToLight.frames;
+    const d = seg(p, 0, .30), x = seg(p, .30, .38), m = seg(p, .38, .62), b = ease(seg(p, .66, .82));
+    if (p < .30) drawSeq("L", Math.min(NL - 1, Math.floor(d * NL)), 0);
+    else if (p < .38) drawSeq("F", 0, 1 - x);
+    else drawSeq("F", Math.min(NF - 1, Math.round(m * (NF - 1))), 0);
+    const cv = $("#l2lCv"), ph = $(".l2l-photo", ll);
+    cv.style.opacity = (1 - b).toFixed(3);
+    cv.style.transform = `scale(${((ll.classList.contains("port") ? 1.22 : 1) + b * .35).toFixed(4)})`;
     ph.style.opacity = b.toFixed(3);
-    ph.firstElementChild.style.transform = `scale(${(1.35 - b * .35).toFixed(4)})`;
-    const st = b > .5 ? 2 : a > .5 ? 1 : 0;
+    ph.firstElementChild.style.transform = `scale(${(1.2 - b * .2).toFixed(4)})`;
+    const st = b > .5 ? 2 : p > .34 ? 1 : 0;
     if (st !== l2lStep) { l2lStep = st; $$("#l2lSteps li").forEach((li, i) => li.classList.toggle("on", i === st)); }
     ll.classList.toggle("lit", b > .5);
-    ll.classList.toggle("done", p > .8);
-    $("#cRing").style.strokeDashoffset = (100 - clamp(p / .8) * 100).toFixed(2);
+    ll.classList.toggle("done", p > .82);
+    $("#cRing").style.strokeDashoffset = (100 - clamp(p / .82) * 100).toFixed(2);
   }
 
   // statement words light up

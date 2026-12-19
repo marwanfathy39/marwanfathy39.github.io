@@ -985,3 +985,8 @@ html[dir=rtl] .l2l:not(.port) .l2l-photo::after{background:linear-gradient(270de
 @media (max-width:820px){.l2l .label{font-size:11px}}
 [data-theme=fun] .l2l-photo{border-radius:26px}
 .l2l:not(.port).lit .c-title .w2{color:#EBC39A}
+
+/* v13: the sketch and the model are one canvas */
+.l2l-cv{width:100%;height:100%;transform-origin:52% 50%}
+.l2l{height:360vh}
+.l2l.port{height:300vh}
