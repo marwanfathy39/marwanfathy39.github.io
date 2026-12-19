@@ -258,8 +258,7 @@ function sizeL2l(sec, vw, vh) {
   sec.classList.toggle("port", port);
   const want = vw < vh ? o.port : o.land;
   if (!im.getAttribute("src") || !im.getAttribute("src").endsWith(want)) im.src = want;
-  const cv = $("#l2lCv"), r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); seqKey = "";
+  fitCanvas();
   const box = $(".l2l-photo", sec);   // size the film to cover its box, like object-fit: cover
   box.style.setProperty("--fw", Math.ceil(Math.max(box.offsetWidth, box.offsetHeight * 16 / 9)) + "px");
   box.style.setProperty("--fh", Math.ceil(Math.max(box.offsetHeight, box.offsetWidth * 9 / 16)) + "px");
@@ -274,6 +273,14 @@ function startFilm() {
   f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 3500));
   box.appendChild(f);
 }
+// the canvas buffer always follows the canvas's own layout size (not its scaled size), so drawings are never squashed
+function fitCanvas() {
+  const cv = $("#l2lCv"), dpr = Math.min(devicePixelRatio || 1, 2), w = cv.offsetWidth, h = cv.offsetHeight;
+  if (!w || !h) return;
+  const W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; seqKey = ""; }
+}
+if (window.ResizeObserver) addEventListener("DOMContentLoaded", () => { const cv = $("#l2lCv"); cv && new ResizeObserver(() => { fitCanvas(); kick && kick(); }).observe(cv); });
 // frames are fetched once, the first time the section comes near; lines first, so the sketch can start straight away
 const SEQ = { L: [], F: [], asked: false };
 function loadSeq(vw) {
@@ -314,6 +321,7 @@ function scenes(y, vw, vh) {
   if (lr.top < vh * 2.5 && lr.bottom > 0) loadSeq(vw);
   if (lr.bottom > 0 && lr.top < vh) {
     if (l2lFor !== vw + "x" + vh) sizeL2l(ll, vw, vh);
+    fitCanvas();
     const p = prog(ll), NL = S.lineToLight.lines, NF = S.lineToLight.frames;
     const d = seg(p, 0, .30), x = seg(p, .30, .38), m = seg(p, .38, .62), b = ease(seg(p, .66, .82));
     if (p < .30) drawSeq("L", Math.min(NL - 1, Math.floor(d * NL)), 0);
