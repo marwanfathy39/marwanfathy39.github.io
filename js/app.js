@@ -269,9 +269,9 @@ function startFilm() {
   const id = S.lineToLight.film, box = $(".l2l-photo");
   if (!id || box.querySelector("iframe")) return;
   const f = document.createElement("iframe");
-  f.src = `https://player.vimeo.com/video/${encodeURIComponent(id)}?background=1&autoplay=1&muted=1&loop=1&autopause=0&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
+  f.src = `https://player.vimeo.com/video/${encodeURIComponent(id)}?background=1&quality=1080p&autoplay=1&muted=1&loop=1&autopause=0&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
   f.allow = "autoplay; fullscreen; picture-in-picture"; f.title = ""; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-  f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 1400));
+  f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 3500));
   box.appendChild(f);
 }
 // frames are fetched once, the first time the section comes near; lines first, so the sketch can start straight away
