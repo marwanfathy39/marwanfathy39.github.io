@@ -70,10 +70,21 @@
     <div class="badge" id="badge" aria-hidden="true"><div class="spin"><svg viewBox="0 0 120 120"><defs><path id="bpath" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g class="b-en"><text direction="ltr"><textPath href="#bpath" id="badgeText"></textPath></text></g><g class="b-ar" id="badgeAr"></g><path class="b-arch" d="M50 72V59a10 10 0 0 1 20 0v13z"/></svg></div></div>
   </section>
 
-  <section class="reel" id="collage">
+  <section class="l2l" id="collage">
     <div class="pin">
-      <div class="r-track" id="rTrack"></div>
-      <div class="r-foot"><span class="r-count" id="rCount"></span><span class="r-bar"><i id="rBar"></i></span><span class="r-hint" data-t="reelHint"></span></div>
+      <div class="l2l-stage" id="l2lStage">
+        <div class="l2l-l l2l-plan" id="l2lPlan" aria-hidden="true"></div>
+        <img class="l2l-l l2l-model" id="l2lModel" alt="" decoding="async">
+        <div class="l2l-l l2l-photo"><img id="l2lPhoto" alt="" decoding="async"></div>
+      </div>
+      <div class="l2l-text">
+        <span class="label" data-t="l2l.label"></span>
+        <h2 class="c-title split" id="collageTitle"></h2>
+        <ol class="l2l-steps" id="l2lSteps"></ol>
+        <p class="l2l-cap" id="l2lCap"></p>
+        <a class="pill l2l-go" id="cGo"></a>
+      </div>
+      <div class="mq-guide c-guide" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="29"/><circle class="bar" id="cRing" cx="32" cy="32" r="29" pathLength="100"/><path class="chev" d="M25 29l7 7 7-7"/></svg><span data-t="mqHint"></span></div>
     </div>
   </section>
 

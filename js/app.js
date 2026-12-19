@@ -88,16 +88,18 @@ function renderMain() {
   $$(".pdfopt").forEach(a => a.href = S.pdf[a.dataset.pdf] || S.pdf.en);
   if (typeof styleUI === "function" && window.__styleReady) styleUI();
 
-  // opening reel: an intro panel, one large photo per featured project, and a way on to every project
-  const SHAPES = ["w", "t", "w", "t", "w", "t"];
-  $("#rTrack").innerHTML = `<div class="r-intro"><span class="label">${esc(t.reelLabel)}</span><h2 class="c-title split" id="collageTitle"></h2><span class="r-go" aria-hidden="true"></span></div>`
-    + featured().map((p, i) => { const c = pr(p); return `<a class="rc ${SHAPES[i % SHAPES.length]}" href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" style="--pa:${esc(p.accent)}">
-      <span class="frame"><img src="img/${esc(p.slug)}/hero.webp" alt="${esc(c.title)}" decoding="async"${i > 1 ? ' loading="lazy"' : ""}></span>
-      <span class="rc-cap"><span class="rc-n">${esc(p.num)}</span><b>${esc(c.title)}</b><small>${esc(c.type)} · ${esc(c.location)} · ${esc(p.year)}</small></span></a>`; }).join("")
-    + `<a class="r-all" href="#work"><span>${esc(t.reelAll)}</span><i class="arrow"></i></a>`;
-  split($("#collageTitle"), t.collageTitle);
-  reelFor = "";
-  document.fonts?.ready.then(() => { reelFor = ""; });
+  // "From line to light": plan -> 3D model -> final image of one space
+  {
+    const L = S.lineToLight, lp = P.find(p => p.slug === L.slug) || featured()[0];
+    split($("#collageTitle"), t.l2l.title);
+    $("#l2lSteps").innerHTML = t.l2l.steps.map((x, i) => `<li data-i="${i}"><span>${pad(i + 1)}</span>${esc(x)}</li>`).join("");
+    $("#l2lCap").textContent = t.l2l.cap;
+    const go = $("#cGo"); go.href = "#" + lp.slug; go.dataset.slug = lp.slug; go.innerHTML = `${esc(t.view)} <span class="arrow"></span>`;
+    $("#l2lModel").src = L.model;
+    const plan = $("#l2lPlan");
+    if (!plan.dataset.ok) { plan.dataset.ok = 1; fetch(L.plan).then(r => r.text()).then(svg => { plan.innerHTML = svg; }); }
+    l2lFor = "";
+  }
 
   $("#isoStage").innerHTML = isoList().map((x, i) => `<img src="${esc(x.src)}" alt="${esc(pr(x.p).title)}" loading="lazy" data-i="${i}">`).join("");
   isoIdx = -1;
@@ -251,37 +253,39 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 
-let reelFor = "", reelDist = 0, reelPics = [];
-// the reel section is as tall as the track is wide, so one scroll step moves the photos the same distance sideways
-function sizeReel(sec, vw, vh) {
-  reelFor = vw + "x" + vh;
-  const tr = $("#rTrack", sec);
-  reelDist = Math.max(0, tr.scrollWidth - vw);
-  sec.style.height = Math.round(vh + reelDist) + "px";
-  const t0 = tr.style.transform; tr.style.transform = "none";
-  reelPics = $$(".rc", tr).map(a => { const r = a.getBoundingClientRect(); return { img: $("img", a), mid: r.left + r.width / 2 }; });
-  tr.style.transform = t0;
+let l2lFor = "", l2lStep = -1;
+// sharp picture for the shape of the screen: full-resolution landscape, or the 4:5 crop on an upright phone
+function sizeL2l(sec, vw, vh) {
+  l2lFor = vw + "x" + vh;
+  const port = vw < vh || vw <= 820, o = S.collageOpen, im = $("#l2lPhoto");
+  sec.classList.toggle("port", port);
+  const want = o ? (vw < vh ? o.port : o.land) : `img/${S.lineToLight.slug}/hero.webp`;
+  if (!im.getAttribute("src") || !im.getAttribute("src").endsWith(want)) im.src = want;
 }
+const seg = (p, a, b) => clamp((p - a) / (b - a));
 function scenes(y, vw, vh) {
   // hero
   const hh = $(".hero").offsetHeight;
   if (y < hh) $(".hero-bg img").style.transform = `translate3d(0,${(y * 0.3).toFixed(1)}px,0) scale(1.02)`;
 
-  // opening reel: vertical scroll moves the photos sideways (one transform per frame)
-  const reel = $("#collage"), rr = reel.getBoundingClientRect();
-  if (rr.bottom > 0 && rr.top < vh) {
-    if (reelFor !== vw + "x" + vh) sizeReel(reel, vw, vh);
-    const p = prog(reel), rtl = document.documentElement.dir === "rtl", x = p * reelDist;
-    $("#rTrack").style.transform = `translate3d(${(rtl ? x : -x).toFixed(1)}px,0,0)`;
-    let best = 0, bd = 1e9;
-    reelPics.forEach((o, i) => {
-      const c = rtl ? o.mid + x : o.mid - x, d = c - vw / 2;     // distance of the photo from the middle of the screen
-      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
-      o.img.style.transform = `translate3d(${(clamp(d / vw, -1, 1) * (rtl ? 6 : -6)).toFixed(2)}%,0,0) scale(1.12)`;
-    });
-    $("#rBar").style.transform = `scaleX(${p.toFixed(4)})`;
-    $("#rCount").textContent = `${pad(best + 1)} / ${pad(reelPics.length)}`;
-    reel.classList.toggle("moving", p > .02);
+  // from line to light: the plan draws itself, gives way to the 3D model, then to the final image (opacity + transform only)
+  const ll = $("#collage"), lr = ll.getBoundingClientRect();
+  if (lr.bottom > 0 && lr.top < vh) {
+    if (l2lFor !== vw + "x" + vh) sizeL2l(ll, vw, vh);
+    if (lr.top < vh * .55) ll.classList.add("draw");
+    const p = prog(ll), a = ease(seg(p, .26, .42)), b = ease(seg(p, .58, .76));
+    const pl = $("#l2lPlan"), md = $("#l2lModel"), ph = $(".l2l-photo", ll);
+    pl.style.opacity = (1 - a).toFixed(3);
+    pl.style.transform = `scale(${(1 + a * .12).toFixed(4)})`;
+    md.style.opacity = (a * (1 - b)).toFixed(3);
+    md.style.transform = `scale(${(.92 + a * .08 + b * .7).toFixed(4)})`;
+    ph.style.opacity = b.toFixed(3);
+    ph.firstElementChild.style.transform = `scale(${(1.35 - b * .35).toFixed(4)})`;
+    const st = b > .5 ? 2 : a > .5 ? 1 : 0;
+    if (st !== l2lStep) { l2lStep = st; $$("#l2lSteps li").forEach((li, i) => li.classList.toggle("on", i === st)); }
+    ll.classList.toggle("lit", b > .5);
+    ll.classList.toggle("done", p > .8);
+    $("#cRing").style.strokeDashoffset = (100 - clamp(p / .8) * 100).toFixed(2);
   }
 
   // statement words light up
@@ -705,7 +709,7 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce) {
   addEventListener("pointermove", e => {
     if (theme !== "fun") return;
     mx = e.clientX; my = e.clientY; cur.classList.add("on");
-    cur.classList.toggle("big", !!e.target.closest("a,button,.card,.rc,.gallery img,.sheets img"));
+    cur.classList.toggle("big", !!e.target.closest("a,button,.card,.gallery img,.sheets img"));
     if (!run) { run = true; requestAnimationFrame(step); }
   }, { passive: true });
   document.addEventListener("pointerleave", () => cur.classList.remove("on"));

@@ -9,6 +9,8 @@ window.SITE = {
   collageMain: "villa-g",
   // the picture that opens in the opening section: full-resolution landscape, and a 4:5 crop for phones held upright
   collageOpen: { land: "img/villa-g/open.webp", port: "img/villa-g/open-p.webp" },
+  // "From line to light": one space shown as its plan, its 3D model and its final image
+  lineToLight: { slug: "villa-g", plan: "img/villa-g/plan.svg", model: "img/villa-g/iso.webp", focus: "53% 50%" },
   /* the growing photo section ends on this picture (project folder / gallery number) */
   mqEnd: "villa-g/g06",
   pdf: { en: "files/Marwan-Fathy-Portfolio.pdf", ar: "files/Marwan-Fathy-Portfolio-AR.pdf" },
@@ -16,6 +18,7 @@ window.SITE = {
     dir: "ltr",
     heroRow: ["Senior interior designer","Saudi Arabia · UAE · Egypt","2022 – 2026","Explore"],
     collageTitle: ["Interiors,","2022 – 2026"], approach: "Approach", reelLabel: "Selected work", reelHint: "Scroll to browse", reelAll: "All projects",
+    l2l: { label: "How a space is made", title: ["From line", "to light."], steps: ["The plan", "The 3D model", "The final image"], cap: "Villa G, Riyadh. The tree court, from the first drawing to the finished image." },
     say: "I take projects from concept and space planning through 3D visualisation to shop drawings, so the design intent carries through to site.",
     isoLabel: "In 3D", isoTitle: ["Every project,","drawn in 3D."], isoNote: "Isometric views drawn from each project's shop drawings.",
     mqLine: "Designed on screen, drawn for site.", mqHint: "Keep scrolling", archLabel: "Archive", archOpen: "Open the archive", style: { mode: "Mode", light: "Light", dark: "Dark", fun: "Fun", type: "Typeface", open: "Style" }, badge: "Marwan Fathy · Interior design · 3D visualisation · ", allTitle: "All projects", allFilter: "All", openP: "Open",
@@ -65,6 +68,7 @@ window.SITE = {
     dir: "rtl",
     heroRow: ["مصمم داخلي أول","السعودية · الإمارات · مصر","⁦2022 – 2026⁩","استكشف"],
     collageTitle: ["تصاميم داخلية،","⁦2022 – 2026⁩"], approach: "منهجي في العمل", reelLabel: "أعمال مختارة", reelHint: "مرّر للتصفّح", reelAll: "جميع المشاريع",
+    l2l: { label: "كيف تُصنع المساحة", title: ["من الخط", "إلى الضوء."], steps: ["المسقط", "النموذج ثلاثي الأبعاد", "الصورة النهائية"], cap: "فيلا G، الرياض. الفناء المشجّر، من الرسم الأول إلى الصورة النهائية." },
     say: "أتابع كل مشروع من الفكرة وتخطيط المساحات، مرورًا بالإظهار ثلاثي الأبعاد، وصولًا إلى الرسومات التنفيذية، فتصل روح التصميم إلى الموقع كما رُسمت.",
     isoLabel: "ثلاثي الأبعاد", isoTitle: ["كل مشروع","مرسوم بأبعاده الثلاثة."], isoNote: "مناظر أيزومترية مبنية على الرسومات التنفيذية لكل مشروع.",
     mqLine: "يُصمَّم على الشاشة، ويُرسَم للتنفيذ.", mqHint: "تابع التمرير", archLabel: "الأرشيف", archOpen: "افتح الأرشيف", style: { mode: "الوضع", light: "فاتح", dark: "داكن", fun: "مرِح", type: "الخط", open: "المظهر" }, badge: "مروان فتحي · تصميم داخلي · ", allTitle: "جميع المشاريع", allFilter: "الكل", openP: "عرض",
