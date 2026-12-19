@@ -1000,3 +1000,4 @@ html[dir=rtl] .l2l:not(.port) .l2l-photo::after{background:linear-gradient(270de
 .l2l.port .l2l-stage{overflow:hidden}
 .l2l-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .l2l-photo video.on{opacity:1}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}

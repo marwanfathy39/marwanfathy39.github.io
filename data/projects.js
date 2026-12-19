@@ -74,7 +74,7 @@ window.PROJECTS = [
 {
   slug: "villa-g", featured: true, collage: ["hero-m.webp", "g02-t.webp"], num: "02", accent: "#8C7350", year: "2022", area: "290",
   gallery: 14, sheets: 7,
-  video: null, /* walkthrough = Vimeo 943385395, blocked in Egypt; self-host the original file instead */
+  video: { type: "file", src: "video/villa-g-walkthrough.mp4", poster: "video/villa-g-walkthrough.webp" },   /* silent walkthrough, hosted with the site */
   palette: [["#F1EADF","Warm ivory","عاجي دافئ"],["#E6DCCD","Cream marble","رخام كريمي"],["#A69786","Taupe linen","كتان رمادي بني"],["#9C8463","Sand bouclé","بوكليه رملي"],["#C2A477","Brushed brass","نحاس مصقول"],["#7A6656","Warm grey","رمادي دافئ"],["#5F5750","Graphite inlay","تطعيم جرافيت"]],
   en: {
     title: "Villa G", tagline: "Built around a planted court",

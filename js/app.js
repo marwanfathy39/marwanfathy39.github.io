@@ -509,9 +509,12 @@ function projectHTML(p) {
     <div class="gallery">${Array.from({ length: p.gallery }, (_, i) => `<figure data-lb="gallery" data-i="${i}" data-r><img src="${base}g${pad(i + 1)}-t.webp" srcset="${base}g${pad(i + 1)}-t.webp 900w, ${base}g${pad(i + 1)}-m.webp 1400w" sizes="(max-width:700px) 100vw, 34vw" alt="${esc(c.title)} ${i + 1}" loading="lazy"></figure>`).join("")}</div>
   </section>`;
 
-  if (p.video && p.video.id) {
+  if (p.video && (p.video.id || p.video.src)) {
     const src = p.video.type === "vimeo" ? `https://player.vimeo.com/video/${encodeURIComponent(p.video.id)}?muted=1&title=0&byline=0&portrait=0&dnt=1` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.video.id)}?rel=0`;
-    html += `<section class="p-sec"><div data-r>${h2("", lp.video)}</div><div class="video" data-r><iframe src="${src}" title="${esc(c.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></section>`;
+    const media = p.video.type === "file"
+      ? `<video src="${esc(p.video.src)}"${p.video.poster ? ` poster="${esc(p.video.poster)}"` : ""} controls playsinline muted preload="none" title="${esc(c.title)}"></video>`
+      : `<iframe src="${src}" title="${esc(c.title)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    html += `<section class="p-sec"><div data-r>${h2("", lp.video)}</div><div class="video" data-r>${media}</div></section>`;
   }
   html += `<a class="nextp" href="#${esc(nx.slug)}" data-next="1"><img src="img/${esc(nx.slug)}/hero-m.webp" alt="" loading="lazy"><div class="in"><span class="k">${esc(lp.next)} · ${esc(nx.num)}</span><h2>${esc(nc.title)} <span class="arrow"></span></h2></div></a>`;
   return html;
