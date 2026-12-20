@@ -124,6 +124,7 @@ function renderMain() {
     `<div data-r><h3 class="label">${esc(t.sectorsTitle)}</h3><div class="chips">${t.sectors.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`;
 
   const wa = `https://wa.me/${S.whatsapp}`, mail = `mailto:${S.email}`;
+  renderForm(t);
   $("#contactLinks").innerHTML = [
     [t.whatsappLabel, S.phone, wa, S.phone],
     [t.emailLabel, S.email, mail, S.email],
@@ -137,6 +138,31 @@ function renderMain() {
   pbox.innerHTML = ["en", "ar"].filter(k => S.pdf[k]).map(k => `<a class="pill pdfbtn" href="${esc(S.pdf[k])}" target="_blank" rel="noopener"><span>${esc(k === "en" ? t.pdfEn : t.pdfAr)}</span><i class="dl" aria-hidden="true"></i></a>`).join("");
   watch(document);
   kick();
+}
+
+/* ================= contact form: writes an email to Marwan in the visitor's own mail app ================= */
+function renderForm(t) {
+  const f = $("#cform"); if (!f) return; const F = t.form;
+  const keep = {}; f.querySelectorAll("input,textarea").forEach(el => keep[el.name] = el.value);
+  const fld = (name, label, type, full, req, extra = "") => `<label class="cf ${full ? "full" : ""}"><span>${esc(label)}</span>${type === "area"
+    ? `<textarea name="${name}" rows="5" ${req ? "required" : ""}></textarea>`
+    : `<input name="${name}" type="${type}" ${req ? "required" : ""} ${extra}>`}</label>`;
+  f.innerHTML = `<h3 class="cf-title">${esc(F.title)}</h3>
+    <div class="cf-grid">${fld("name", F.name, "text", 0, 1, 'autocomplete="name"')}${fld("email", F.email, "email", 0, 1, 'autocomplete="email" dir="ltr" inputmode="email"')}
+    ${fld("topic", F.topic, "text", 1, 0)}${fld("msg", F.msg, "area", 1, 1)}</div>
+    <div class="cf-foot"><p class="cf-note" aria-live="polite">${esc(F.note)}</p><button class="pill pdfbtn cf-send" type="submit"><span>${esc(F.send)}</span><span class="arrow"></span></button></div>`;
+  f.querySelectorAll("input,textarea").forEach(el => { if (keep[el.name]) el.value = keep[el.name]; });
+  f.onsubmit = e => {
+    e.preventDefault();
+    const v = n => f.elements[n].value.trim(), note = f.querySelector(".cf-note");
+    const ok = v("name") && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")) && v("msg");
+    f.classList.toggle("bad", !ok);
+    if (!ok) { note.textContent = F.err; return; }
+    const subject = v("topic") || `${F.subj} ${v("name")}`;
+    const body = `${v("msg")}\n\n${v("name")}\n${v("email")}`;
+    location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = F.sent;
+  };
 }
 
 /* ================= all projects: type filter + index ================= */
