@@ -312,8 +312,8 @@ window.PROJECTS = [
 {
   slug: "villa-2", featured: true, collage: ["hero-m.webp", "g13-t.webp"], num: "06", accent: "#8A5A3C", year: "2025", area: "74",
   gallery: 18, sheets: 5,
-  video: { type: "file", src: "video/villa-2-reel.mp4", poster: "video/villa-2-reel.webp", tall: true },   /* silent upright reel, hosted with the site */
-  iso: ["top.webp"], isoHome: false,   /* rendered top view shown on its page; left out of the home 3D strip */
+  video: { type: "file", src: "video/villa-2-film.mp4", poster: "video/villa-2-film.webp" },   /* from Villa2-shortVId3, silent, hosted with the site */
+  iso: ["iso.webp", "top.webp"],
   baRatio: "3/4",                      /* before shots are upright phone frames */
   beforeAfter: [
     { before: "before1.webp", after: "after1.webp", en: ["The stair","Raw concrete flights became lit treads on a white marble plinth, with a small garden below."], ar: ["الدرج","تحولت درجات الخرسانة الخام إلى درجات مضاءة فوق قاعدة من الرخام الأبيض، وتحتها حديقة صغيرة."] },
