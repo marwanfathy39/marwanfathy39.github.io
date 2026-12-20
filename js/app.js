@@ -106,7 +106,7 @@ function renderMain() {
     return `<a class="card" href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" style="--pa:${esc(p.accent)};--k:${k}">
       <div class="pic"><div class="frame"><img src="img/${esc(p.slug)}/hero-m.webp" srcset="img/${esc(p.slug)}/hero-m.webp 1100w, img/${esc(p.slug)}/hero.webp 2400w" sizes="60vw" alt="${esc(c.title)}" loading="lazy"></div><i class="shade"></i></div>
       <div class="txt"><i class="shade"></i>
-        <span class="num">${esc(p.num)}</span>
+        <span class="num">${pad(k + 1)}</span>
         <span class="label sector">${esc(c.sector)}</span>
         <h3>${esc(c.title)}</h3>
         <p class="tag">${esc(c.tagline)}</p>
@@ -405,7 +405,7 @@ function scenes(y, vw, vh) {
       const c = pr(IL[i].p);
       $("#isoName").textContent = c.title;
       $("#isoSub").textContent = `${c.type} · ${c.location} · ${IL[i].p.year}`;
-      $("#isoNum").textContent = IL[i].p.num;
+      $("#isoNum").textContent = pad(i + 1);
       $("#isoOf").textContent = (lang === "ar" ? "من " : "of ") + pad(n);
     }
   }

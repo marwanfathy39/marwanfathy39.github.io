@@ -310,7 +310,7 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "villa-2", featured: true, collage: ["hero-m.webp", "g13-t.webp"], num: "06", accent: "#8A5A3C", year: "2025", area: "74",
+  slug: "villa-2", featured: false,   /* case studies = strongest 5 (Marwan, Dec 20) */ collage: ["hero-m.webp", "g13-t.webp"], num: "06", accent: "#8A5A3C", year: "2025", area: "74",
   gallery: 18, sheets: 5,
   video: { type: "file", src: "video/villa-2-film.mp4", poster: "video/villa-2-film.webp" },   /* from Villa2-shortVId3, silent, hosted with the site */
   iso: ["iso.webp", "top.webp"],
