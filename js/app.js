@@ -520,7 +520,7 @@ function projectHTML(p) {
     <div class="jr-head"><div data-r>${h2("", lp.before)}</div><p class="lead" data-r>${esc(c.beforeIntro || "")}</p></div>
     <div class="ba-wrap" style="--n:${Math.min(4, p.beforeAfter.length)}">${p.beforeAfter.map((b, i) => `<div data-r style="--d:${i * 100}">
       <div class="ba" style="--x:50%${p.baRatio ? `;aspect-ratio:${esc(p.baRatio)}` : ""}"><img src="${base}${esc(b.after)}" alt="" loading="lazy"><img class="bef" src="${base}${esc(b.before)}" alt="" loading="lazy">
-      <i class="hd"></i><span class="tg b">${esc(lp.beforeL)}</span><span class="tg a">${esc(lp.afterL)}</span>
+      <i class="hd"></i><span class="tg b">${esc(b.labels?.[lang]?.[0] ?? lp.beforeL)}</span><span class="tg a">${esc(b.labels?.[lang]?.[1] ?? lp.afterL)}</span>
       <input type="range" min="0" max="100" value="50" aria-label="${esc(lp.drag)}"></div>
       <div class="ba-cap"><h3>${pad(i + 1)} ${esc(b[lang][0])}</h3><p>${esc(b[lang][1])}</p></div></div>`).join("")}</div>
   </section>`;

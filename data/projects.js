@@ -380,7 +380,8 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "steelet-way", featured: true, collage: ["hero-m.webp", "g04-t.webp"], num: "07", accent: "#5E6B57", year: "2024", area: "115",
+  slug: "steelet-way", featured: false,   /* moved to All projects when Star Robusta joined the 5 case studies (pending his choice) */
+  collage: ["hero-m.webp", "g04-t.webp"], num: "07", accent: "#5E6B57", year: "2024", area: "115",
   gallery: 10, sheets: 5,
   video: { type: "file", src: "video/steelet-way-film.mp4", poster: "video/steelet-way-film.webp" },   /* from "Steelet 001-L", silent, hosted with the site */
   iso: ["iso.webp"],
@@ -436,6 +437,75 @@ window.PROJECTS = [
     materialsIntro: "ألوان سكنية لمكتب: خشب جوز داكن أمام جدران رمادية بيج فاتحة وأرضية رمادية دافئة، ورخام أبيض على الطاولات، وأقمشة ناعمة بالعاجي والزيتوني والأخضر المريمي. وتربط الإطاراتُ السوداء للحواجز الزجاجية البهوَ كله.",
     materials: [["قشرة خشب الجوز","ألواح الجدران والأرفف"],["زجاج مضلع","الحواجز المقوسة"],["رخام أبيض","طاولة الطعام ومكتب الإدارة"],["بلاط بورسلان","رمادي دافئ بمقاس كبير في كل المساحة"],["قماش عاجي","كنب غرفة المعيشة"],["مخمل أخضر","كرسي المكتب"],["مخمل أخضر مريمي","كراسي الطعام"],["جلد بني فاتح","كراسي الاسترخاء"]],
     sheetTitles: ["رحلة الزائر","توزيع المناطق والتخطيط","السقف والإضاءة","القطاع A–A","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "star-robusta", featured: true, collage: ["hero-m.webp", "g07-t.webp"], num: "08", accent: "#2E4D6B", year: "2024", area: "305",
+  gallery: 10, sheets: 5,
+  video: { type: "file", src: "video/star-robusta-film.mp4", poster: "video/star-robusta-film.webp" },   /* from "Star robusta vid 1", silent, hosted with the site */
+  iso: ["iso.webp"],
+  baRatio: "3/4",                      /* before shots are upright phone frames */
+  beforeAfter: [
+    { before: "before1.webp", after: "after1.webp", en: ["The hall","From the concrete shell to the seating hall, looking towards the glazing."], ar: ["البهو","من الهيكل الخرساني إلى صالة الجلوس، باتجاه الواجهة الزجاجية."] },
+    { before: "before2.webp", after: "after2.webp", en: ["The terrace","The blank end wall now carries the logo, under a new pergola."], ar: ["التراس","أصبح الجدار المصمت في نهاية التراس يحمل الشعار، تحت برغولا جديدة."] },
+    { before: "before3.webp", after: "after3.webp", en: ["Towards the terrace door","The centre column becomes the lit shelving tower."], ar: ["نحو باب التراس","أصبح العمود الأوسط برجًا مضاءً من الأرفف."] },
+    { before: "before4.webp", after: "after4.webp", en: ["The window side","Round tables along the glazing, under oak beams."], ar: ["جهة النوافذ","طاولات دائرية بمحاذاة الزجاج، تحت كمرات من خشب البلوط."] },
+    { before: "model.webp", after: "render.webp", labels: { en: ["Model","Render"], ar: ["النموذج","الإظهار"] }, en: ["From model to render","The same view as a white 3D model and as the final render."], ar: ["من النموذج إلى الإظهار","المشهد نفسه نموذجًا أبيض ثلاثي الأبعاد ثم إظهارًا نهائيًا."] }
+  ],
+  palette: [["#EFE9E1","Ivory plaster","لياسة عاجية"],["#B9B4AE","Terrazzo grey","رمادي التيرازو"],["#B58A5E","Oak","بلوط"],["#5C4233","Timber","خشب داكن"],["#1F3E57","Navy","كحلي"],["#6F7E8A","Slate blue","أزرق إردوازي"],["#9A6A3E","Rattan","روطان"]],
+  en: {
+    title: "Star Robusta", tagline: "A café of arches, oak and terrazzo",
+    sector: "Hospitality", type: "Café", location: "Saudi Arabia",
+    areaText: "About 305 m², with terraces", client: "Brand identity by KAF's graphic design team", clientLabel: "Brand",
+    role: "Concept, layout, interior design, 3D visualisation and shop drawings, as the designer at KAF",
+    tools: "AutoCAD, 3ds Max, D5 Render, Adobe Suite",
+    overview: [
+      "A specialty café on an upper floor, handed over as an empty concrete shell with terraces. The hall is organised around its columns: the centre column becomes a lit shelving tower, the side columns are wrapped in rounded casings, and the long wall is shaped into a run of arches above a navy banquette.",
+      "Terrazzo and oak indoors, a pergola, rattan and planting outside, with the brand's navy carried on the coffee bar."
+    ],
+    challenge: "A bare concrete floor with exposed services and a grid of columns in the middle of the seating had to become a café with one clear identity, indoors and out.",
+    solution: "The columns were made part of the design rather than hidden: one carries the retail shelving, the others are cased in plaster. Oak coffers and beams hide the services, the arched wall gives the room its character, and the terrace repeats the same materials under a pergola.",
+    beforeIntro: "The floor was handed over as a concrete shell: exposed slab and services, bare columns, temporary tiles and an empty terrace.",
+    figures: [["305 m²","hall, coffee bar, kitchen, washrooms and terraces"],["12 m","arched wall, with standing and hanging arches in turn"],["3.20 m","ceiling height, with oak coffers over the tables"]],
+    journeyIntro: "Guests enter beside the coffee bar, order, and move into the hall towards the light. The arched wall gives the quieter seats, and the terrace door leads out to the pergola.",
+    journey: [
+      ["The coffee bar","A navy counter in stainless trim faces the entrance, with the logo on the wall behind."],
+      ["The shelving column","The centre column, cased in plaster, carries lit oak shelves for retail."],
+      ["The hall","Round tables under oak coffers, with the city view through the glazing."],
+      ["The arched wall","Arched niches above a navy banquette; one holds a lit glass display."],
+      ["The terrace","Rattan armchairs under a pergola, with planting and stepping stones."],
+      ["The washrooms","Marble walls and twin arched mirrors with backlight."]
+    ],
+    materialsIntro: "A light base of ivory plaster and grey terrazzo, warmed with oak, and one strong colour: the brand's navy, used on the coffee bar and the banquettes. Outside, rattan and dark timber decking suit the open air.",
+    materials: [["Terrazzo","Floor at the bar and walkways"],["Timber-look floor","Under the tables"],["Navy tiles","Coffee bar front"],["Textured plaster","Bar wall behind the logo"],["Oak slats","Wall panels and ceiling grids"],["Rattan","Terrace armchairs"],["Ivory fabric","Indoor chairs"],["White marble","Washrooms"]],
+    sheetTitles: ["Visitor journey","Zoning and layout","Ceiling and lighting","The arched wall","Materials and finishes"]
+  },
+  ar: {
+    title: "ستار روبوستا", tagline: "مقهى من الأقواس والبلوط والتيرازو",
+    sector: "ضيافة", type: "مقهى", location: "المملكة العربية السعودية",
+    areaText: "نحو 305 م² مع التراسات", client: "الهوية البصرية من فريق التصميم الجرافيكي في KAF", clientLabel: "العلامة",
+    role: "الفكرة التصميمية، التخطيط، التصميم الداخلي، الإظهار ثلاثي الأبعاد والرسومات التنفيذية، كمصمم في KAF",
+    tools: "AutoCAD، 3ds Max، D5 Render، Adobe Suite",
+    overview: [
+      "مقهى قهوة مختصة في طابق علوي، سُلّم هيكلًا خرسانيًا فارغًا مع تراسات. نُظّم البهو حول أعمدته: أصبح العمود الأوسط برجًا مضاءً من الأرفف، وكُسيت الأعمدة الجانبية بكسوات مستديرة، وتشكّل الجدار الطويل صفًّا من الأقواس فوق مقعد ممتد باللون الكحلي.",
+      "تيرازو وخشب بلوط في الداخل، وبرغولا وروطان ونباتات في الخارج، ويحمل كاونتر القهوة اللون الكحلي للعلامة."
+    ],
+    challenge: "كان على طابق خرساني عارٍ بتمديدات مكشوفة وشبكة أعمدة وسط الجلسات أن يصبح مقهى بهوية واحدة واضحة، في الداخل والخارج.",
+    solution: "صارت الأعمدة جزءًا من التصميم بدل إخفائها: أحدها يحمل أرفف البيع، والبقية مكسوة بالجبس. تخفي صناديق البلوط وكمراته التمديدات، ويمنح الجدار المقوس المكان طابعه، ويكرر التراس الخامات نفسها تحت البرغولا.",
+    beforeIntro: "سُلّم الطابق هيكلًا خرسانيًا: سقف وتمديدات مكشوفة، وأعمدة عارية، وبلاط مؤقت، وتراس فارغ.",
+    figures: [["305","مترًا مربعًا: البهو وكاونتر القهوة والمطبخ ودورات المياه والتراسات"],["12 م","طول الجدار المقوس، بأقواس قائمة ومعلقة بالتناوب"],["3.20 م","ارتفاع السقف، مع صناديق من البلوط فوق الطاولات"]],
+    journeyIntro: "يدخل الضيوف بجانب كاونتر القهوة، يطلبون، ثم يتجهون في البهو نحو الضوء. يمنح الجدار المقوس المقاعد الأهدأ، ويقود باب التراس إلى البرغولا.",
+    journey: [
+      ["كاونتر القهوة","كاونتر كحلي بحواف من الستانلس يواجه المدخل، والشعار على الجدار خلفه."],
+      ["عمود الأرفف","العمود الأوسط مكسو بالجبس، ويحمل أرفف بلوط مضاءة للبيع."],
+      ["البهو","طاولات دائرية تحت صناديق البلوط، مع إطلالة على المدينة عبر الزجاج."],
+      ["الجدار المقوس","تجاويف مقوسة فوق مقعد كحلي، يضم أحدها عرضًا زجاجيًا مضاءً."],
+      ["التراس","كراسٍ من الروطان تحت برغولا، مع نباتات وممر من البلاطات."],
+      ["دورات المياه","جدران من الرخام ومرآتان مقوستان بإضاءة خلفية."]
+    ],
+    materialsIntro: "قاعدة فاتحة من اللياسة العاجية والتيرازو الرمادي، يدفئها خشب البلوط، ولون قوي واحد: كحلي العلامة على كاونتر القهوة والمقاعد. وفي الخارج، يناسب الروطانُ وأرضيةُ الخشب الداكن الهواءَ الطلق.",
+    materials: [["تيرازو","أرضية الكاونتر والممرات"],["أرضية بمظهر الخشب","تحت الطاولات"],["بلاط كحلي","واجهة كاونتر القهوة"],["لياسة محببة","جدار الشعار خلف الكاونتر"],["شرائح بلوط","ألواح الجدران وشبكات السقف"],["روطان","كراسي التراس"],["قماش عاجي","الكراسي الداخلية"],["رخام أبيض","دورات المياه"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والتخطيط","السقف والإضاءة","الجدار المقوس","الخامات والتشطيبات"]
   }
 }
 ];
