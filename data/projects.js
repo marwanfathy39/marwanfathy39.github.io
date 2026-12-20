@@ -253,7 +253,7 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "calofit", featured: true, collage: ["hero-m.webp", "g02-t.webp"], num: "05", accent: "#6E1D3C", year: "2026", area: "43",
+  slug: "calofit", featured: false,   /* kept out of the case studies to keep the strongest 6 (Marwan, Dec 20) */ collage: ["hero-m.webp", "g02-t.webp"], num: "05", accent: "#6E1D3C", year: "2026", area: "43",
   gallery: 10, sheets: 8, video: null,
   palette: [["#F2E8DA","Warm ivory","عاجي دافئ"],["#E4C199","Sand gold","ذهبي رملي"],["#C99A64","Oak","بلوط"],["#C9A24B","Brass","نحاس"],["#571032","Berry","توتي"],["#B9B2A8","Terrazzo grey","رمادي التيرازو"],["#1E1E1E","Black steel","حديد أسود"]],
   en: {
@@ -377,6 +377,65 @@ window.PROJECTS = [
     materials: [["رخام أبيض","لوح المعيشة والعمود والقاعدة والمغسلة"],["بلاط بورسلان","رمادي بمقاس كبير في كل المساحة"],["قشرة خشب الجوز","ألواح الجدران والأبواب والأرفف"],["ألواح رمادية بنية","الجدران بفواصل مضاءة"],["درجات مضاءة","حجر بيج دافئ على الدرج"],["جلد كونياك","الكرسي المعلق والوسائد"],["قماش عاجي","الكنبة على شكل L"],["سجاد رمادي","تحت المعيشة والطعام"]],
     drawings: "من الرسومات", drawingsNote: "مبنية على المسقط والنموذج ثلاثي الأبعاد. اضغط على أي لوحة لعرضها كاملة.",
     sheetTitles: ["رحلة الزائر","توزيع المناطق والحركة","القطاع A–A","الطابق الأرضي من أعلى","الخامات والتشطيبات"]
+  }
+},
+{
+  slug: "steelet-way", featured: true, collage: ["hero-m.webp", "g04-t.webp"], num: "07", accent: "#5E6B57", year: "2024", area: "115",
+  gallery: 13, sheets: 5,
+  video: { type: "file", src: "video/steelet-way-film.mp4", poster: "video/steelet-way-film.webp" },   /* from "Steelet 001-L", silent, hosted with the site */
+  iso: ["iso.webp"],
+  palette: [["#F2EFEA","Marble white","أبيض رخامي"],["#D9D3CB","Greige","رمادي بيج"],["#A39C93","Porcelain grey","رمادي البورسلان"],["#4A3A2E","Walnut","جوز"],["#2B2B2B","Black frame","إطار أسود"],["#4E5A41","Olive","زيتوني"],["#8FA39C","Sage","أخضر مريمي"]],
+  en: {
+    title: "Steelet Way", tagline: "An office that receives like a home",
+    sector: "Workplace", type: "Office client reception", location: "Riyadh, KSA",
+    areaText: "About 115 m²", client: "Living room, lounge, dining room, private office and washrooms", clientLabel: "Scope",
+    role: "Concept, layout, interior design, 3D visualisation and shop drawings, as the sole designer at KAF",
+    tools: "AutoCAD, 3ds Max, Corona Renderer, Adobe Suite",
+    overview: [
+      "A real estate company turned an apartment into its client reception. Instead of a counter and a waiting area, visitors are received in a living room, a dining room and a private office, furnished as a home would be, so the space itself shows what the company can deliver.",
+      "Walnut panelling, white marble and greige walls set the tone. Arched screens of fluted glass divide the open hall into living, lounge and dining without closing it off."
+    ],
+    challenge: "An ordinary apartment had to work as an office reception and, at the same time, show clients the kind of home the company can deliver.",
+    solution: "The washrooms and the private office stay behind the existing walls. The rest is opened into one hall and divided again with furniture: walnut shelving, two rows of arched glass screens and a separate ceiling over each room.",
+    figures: [["115 m²","living room, lounge, dining room, private office and washrooms"],["8","seats at one white marble dining table"],["3.10 m","ceiling at the dropped edges, with a 0.80 m tray above each room"]],
+    journeyIntro: "Clients are welcomed into one long hall. The lounge, the dining room and the living room follow each other along it, separated by glass screens and shelving, and the private office sits apart for meetings that need a closed door.",
+    journey: [
+      ["The lounge","Sculpted lounge chairs along a walnut wall, with a view down the whole hall."],
+      ["The screens","Arched panels of fluted glass in black frames divide the hall but keep it open."],
+      ["The dining room","A white marble table for eight under a pleated pendant, framed by open shelving."],
+      ["The living room","Deep ivory sofas around low round tables, facing the shelving wall."],
+      ["The private office","A marble desk and a sculpted green chair for one-to-one meetings."],
+      ["Office seating","A curved sofa by the window for a less formal conversation."]
+    ],
+    materialsIntro: "A residential palette for an office: dark walnut against pale greige walls and a warm grey floor, white marble on the tables, and soft fabrics in ivory, olive and sage. The black frames of the glass screens tie the hall together.",
+    materials: [["Walnut veneer","Wall panelling and shelving"],["Fluted glass","The arched screens"],["White marble","Dining table and office desk"],["Porcelain tiles","Warm grey, large format, throughout"],["Ivory fabric","Living room sofas"],["Green velvet","Office lounge chair"],["Sage velvet","Dining chairs"],["Tan leather","Lounge chairs"]],
+    sheetTitles: ["Visitor journey","Zoning and layout","Ceiling and lighting","Section A–A","Materials and finishes"]
+  },
+  ar: {
+    title: "ستيليت واي", tagline: "مكتب يستقبل عملاءه كأنه بيت",
+    sector: "مساحات العمل", type: "استقبال عملاء لمكتب", location: "الرياض، السعودية",
+    areaText: "نحو 115 م²", client: "غرفة المعيشة والجلسة وغرفة الطعام والمكتب الخاص ودورات المياه", clientLabel: "نطاق العمل",
+    role: "الفكرة التصميمية، التخطيط، التصميم الداخلي، الإظهار ثلاثي الأبعاد والرسومات التنفيذية، كمصمم وحيد في KAF",
+    tools: "AutoCAD، 3ds Max، Corona Renderer، Adobe Suite",
+    overview: [
+      "حوّلت شركة عقارية شقة إلى مساحة لاستقبال عملائها. فبدل الكاونتر وصالة الانتظار، يُستقبل الزوار في غرفة معيشة وغرفة طعام ومكتب خاص، مفروشة كما يُفرش البيت، لتعرض المساحة نفسها ما تستطيع الشركة تقديمه.",
+      "تحدد الطابعَ ألواحُ خشب الجوز والرخامُ الأبيض والجدرانُ الرمادية البيج. وتقسم حواجز مقوسة من الزجاج المضلع البهو المفتوح إلى معيشة وجلسة وطعام دون أن تغلقه."
+    ],
+    challenge: "كان على شقة عادية أن تعمل استقبالًا لمكتب، وأن تُري العملاء في الوقت نفسه نوع البيت الذي تستطيع الشركة تقديمه.",
+    solution: "بقيت دورات المياه والمكتب الخاص خلف الجدران القائمة، وفُتح الباقي بهوًا واحدًا قُسّم من جديد بالأثاث: أرفف من الجوز، وصفّان من الحواجز الزجاجية المقوسة، وسقف مستقل فوق كل غرفة.",
+    figures: [["115","مترًا مربعًا: غرفة المعيشة والجلسة وغرفة الطعام والمكتب الخاص ودورات المياه"],["8","مقاعد حول طاولة طعام واحدة من الرخام الأبيض"],["3.10 م","ارتفاع السقف عند الحواف، مع تجويف بعمق 0.80 م فوق كل غرفة"]],
+    journeyIntro: "يُستقبل العملاء في بهو طويل واحد، تتتابع فيه الجلسة وغرفة الطعام وغرفة المعيشة تفصل بينها حواجز زجاجية وأرفف، ويقع المكتب الخاص جانبًا للاجتماعات التي تحتاج بابًا مغلقًا.",
+    journey: [
+      ["الجلسة","كراسي استرخاء منحوتة بمحاذاة جدار من الجوز، مع امتداد للنظر على طول البهو."],
+      ["الحواجز","ألواح مقوسة من الزجاج المضلع بإطارات سوداء تقسم البهو وتبقيه مفتوحًا."],
+      ["غرفة الطعام","طاولة من الرخام الأبيض لثمانية أشخاص تحت ثريا مطوية، تحيط بها أرفف مفتوحة."],
+      ["غرفة المعيشة","كنب عاجي عميق حول طاولات دائرية منخفضة، في مواجهة جدار الأرفف."],
+      ["المكتب الخاص","مكتب رخامي وكرسي أخضر منحوت للاجتماعات الفردية."],
+      ["جلسة المكتب","كنبة منحنية قرب النافذة لحديث أقل رسمية."]
+    ],
+    materialsIntro: "ألوان سكنية لمكتب: خشب جوز داكن أمام جدران رمادية بيج فاتحة وأرضية رمادية دافئة، ورخام أبيض على الطاولات، وأقمشة ناعمة بالعاجي والزيتوني والأخضر المريمي. وتربط الإطاراتُ السوداء للحواجز الزجاجية البهوَ كله.",
+    materials: [["قشرة خشب الجوز","ألواح الجدران والأرفف"],["زجاج مضلع","الحواجز المقوسة"],["رخام أبيض","طاولة الطعام ومكتب الإدارة"],["بلاط بورسلان","رمادي دافئ بمقاس كبير في كل المساحة"],["قماش عاجي","كنب غرفة المعيشة"],["مخمل أخضر","كرسي المكتب"],["مخمل أخضر مريمي","كراسي الطعام"],["جلد بني فاتح","كراسي الاسترخاء"]],
+    sheetTitles: ["رحلة الزائر","توزيع المناطق والتخطيط","السقف والإضاءة","القطاع A–A","الخامات والتشطيبات"]
   }
 }
 ];
