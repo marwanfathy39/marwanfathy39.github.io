@@ -446,10 +446,8 @@ window.PROJECTS = [
   iso: ["iso.webp"],
   baRatio: "3/4",                      /* before shots are upright phone frames */
   beforeAfter: [
-    { before: "before1.webp", after: "after1.webp", en: ["The hall","From the concrete shell to the seating hall, looking towards the glazing."], ar: ["البهو","من الهيكل الخرساني إلى صالة الجلوس، باتجاه الواجهة الزجاجية."] },
-    { before: "before2.webp", after: "after2.webp", en: ["The terrace","The blank end wall now carries the logo, under a new pergola."], ar: ["التراس","أصبح الجدار المصمت في نهاية التراس يحمل الشعار، تحت برغولا جديدة."] },
-    { before: "before3.webp", after: "after3.webp", en: ["Towards the terrace door","The centre column becomes the lit shelving tower."], ar: ["نحو باب التراس","أصبح العمود الأوسط برجًا مضاءً من الأرفف."] },
-    { before: "before4.webp", after: "after4.webp", en: ["The window side","Round tables along the glazing, under oak beams."], ar: ["جهة النوافذ","طاولات دائرية بمحاذاة الزجاج، تحت كمرات من خشب البلوط."] },
+    { before: "before1.webp", after: "after1.webp", en: ["The terrace","The blank end wall now carries the logo, under a new pergola."], ar: ["التراس","أصبح الجدار المصمت في نهاية التراس يحمل الشعار، تحت برغولا جديدة."] },
+    { before: "before2.webp", after: "after2.webp", en: ["The window side","Round tables along the glazing, under oak beams."], ar: ["جهة النوافذ","طاولات دائرية بمحاذاة الزجاج، تحت كمرات من خشب البلوط."] },
     { before: "model.webp", after: "render.webp", labels: { en: ["Model","Render"], ar: ["النموذج","الإظهار"] }, en: ["From model to render","The same view as a white 3D model and as the final render."], ar: ["من النموذج إلى الإظهار","المشهد نفسه نموذجًا أبيض ثلاثي الأبعاد ثم إظهارًا نهائيًا."] }
   ],
   palette: [["#EFE9E1","Ivory plaster","لياسة عاجية"],["#B9B4AE","Terrazzo grey","رمادي التيرازو"],["#B58A5E","Oak","بلوط"],["#5C4233","Timber","خشب داكن"],["#1F3E57","Navy","كحلي"],["#6F7E8A","Slate blue","أزرق إردوازي"],["#9A6A3E","Rattan","روطان"]],
