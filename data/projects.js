@@ -513,7 +513,7 @@ window.PROJECTS = [
   iso: ["iso.webp"],
   baRatio: "3/4",                      /* the before shot is an upright phone frame */
   beforeAfter: [
-    { before: "before1.webp", after: "after1.webp", en: ["The family living room","From an empty shell with a balcony door to oak floors, a tray ceiling and the TV wall."], ar: ["غرفة المعيشة العائلية","من مساحة فارغة بباب شرفة إلى أرضية بلوط وسقف بتجويف وجدار التلفاز."] }
+    { before: "before1.webp", after: "after1.webp", en: ["The family living room","The same tray ceiling and balcony door, now with oak floors, curtains, track lights and the TV wall where the wiring was."], ar: ["غرفة المعيشة العائلية","السقف ذو التجويف وباب الشرفة نفسهما، ومعهما الآن أرضية بلوط وستائر وإنارة على مسارات وجدار التلفاز حيث كانت الأسلاك."] }
   ],
   palette: [["#F1ECE4","Ivory plaster","لياسة عاجية"],["#D9C7B0","Linen","كتان"],["#A8774F","Oak","بلوط"],["#6E4B33","Dark oak","بلوط داكن"],["#7A5444","Cocoa velvet","مخمل بني"],["#9C4F32","Rust","صدئي"],["#7E8A3E","Olive accent","لمسة زيتونية"]],
   en: {
