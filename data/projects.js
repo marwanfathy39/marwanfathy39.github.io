@@ -381,7 +381,7 @@ window.PROJECTS = [
 },
 {
   slug: "steelet-way", featured: true, collage: ["hero-m.webp", "g04-t.webp"], num: "07", accent: "#5E6B57", year: "2024", area: "115",
-  gallery: 13, sheets: 5,
+  gallery: 10, sheets: 5,
   video: { type: "file", src: "video/steelet-way-film.mp4", poster: "video/steelet-way-film.webp" },   /* from "Steelet 001-L", silent, hosted with the site */
   iso: ["iso.webp"],
   palette: [["#F2EFEA","Marble white","أبيض رخامي"],["#D9D3CB","Greige","رمادي بيج"],["#A39C93","Porcelain grey","رمادي البورسلان"],["#4A3A2E","Walnut","جوز"],["#2B2B2B","Black frame","إطار أسود"],["#4E5A41","Olive","زيتوني"],["#8FA39C","Sage","أخضر مريمي"]],
