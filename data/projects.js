@@ -505,5 +505,70 @@ window.PROJECTS = [
     materials: [["تيرازو","أرضية الكاونتر والممرات"],["أرضية بمظهر الخشب","تحت الطاولات"],["بلاط كحلي","واجهة كاونتر القهوة"],["لياسة محببة","جدار الشعار خلف الكاونتر"],["شرائح بلوط","ألواح الجدران وشبكات السقف"],["روطان","كراسي التراس"],["قماش عاجي","الكراسي الداخلية"],["رخام أبيض","دورات المياه"]],
     sheetTitles: ["رحلة الزائر","توزيع المناطق والتخطيط","السقف والإضاءة","الجدار المقوس","الخامات والتشطيبات"]
   }
+},
+{
+  slug: "residential-apartment", featured: false,   /* in All projects; case studies stay at 5 until Marwan picks */
+  collage: ["hero-m.webp", "g06-t.webp"], num: "09", accent: "#9C4F32", year: "2026", area: "105",
+  gallery: 10, sheets: 5,
+  iso: ["iso.webp"],
+  baRatio: "3/4",                      /* the before shot is an upright phone frame */
+  beforeAfter: [
+    { before: "before1.webp", after: "after1.webp", en: ["The family living room","From an empty shell with a balcony door to oak floors, a tray ceiling and the TV wall."], ar: ["غرفة المعيشة العائلية","من مساحة فارغة بباب شرفة إلى أرضية بلوط وسقف بتجويف وجدار التلفاز."] }
+  ],
+  palette: [["#F1ECE4","Ivory plaster","لياسة عاجية"],["#D9C7B0","Linen","كتان"],["#A8774F","Oak","بلوط"],["#6E4B33","Dark oak","بلوط داكن"],["#7A5444","Cocoa velvet","مخمل بني"],["#9C4F32","Rust","صدئي"],["#7E8A3E","Olive accent","لمسة زيتونية"]],
+  en: {
+    title: "Residential Apartment", tagline: "Oak, linen and a warm light",
+    sector: "Residential", type: "Family apartment", location: "Saudi Arabia",
+    areaText: "About 105 m² of living spaces", client: "Foyer, guest room, dining, family living, kitchens and guest washroom", clientLabel: "Scope",
+    role: "Concept, layout, interior design, 3D visualisation and shop drawings, as the designer at KAF",
+    tools: "AutoCAD, 3ds Max, Corona Renderer, Photoshop",
+    overview: [
+      "A family apartment handed over as a bare shell. The brief covered the shared rooms: an entrance foyer, a formal guest room, a dining room behind sliding glass doors, and an open family living room with its kitchen.",
+      "Oak floors and wood-panelled walls warm a light base of ivory plaster, with velvet in cocoa tones, rust linen at the windows and pale marble on the tables."
+    ],
+    challenge: "One apartment had to host formal guests and everyday family life, without the two crossing and without losing the warmth of a home.",
+    solution: "The guest room and the dining room sit together on one side, joined by a 4 m wall of sliding fluted glass and screened from the front door by a brass and marble partition. The family room and the open kitchen share the other side, reached along the corridor to the bedrooms.",
+    beforeIntro: "The apartment was handed over empty: tiled floors, bare plaster, loose wiring at the ceiling points and aluminium balcony doors.",
+    figures: [["105 m²","foyer, guest room, dining, family living, kitchens and guest washroom"],["4.00 m","wall of sliding fluted-glass doors between guest room and dining"],["2.80 m","ceiling height, with trays and track lighting"]],
+    journeyIntro: "Guests step into the foyer and turn into the guest room, with the dining room beside it. The family uses the corridor to the living room and kitchen, so the two never cross.",
+    journey: [
+      ["The foyer","Oak wall panels, a floating console and a view straight through to the living room."],
+      ["The screen","A brass and marble screen shields the guest room from the door."],
+      ["The guest room","Facing sofas around a round marble table, under a drum chandelier."],
+      ["The dining room","Ten seats behind sliding doors of fluted glass."],
+      ["The family room","A deep sofa facing the TV wall, with the balcony beyond."],
+      ["The kitchen","An oak island with two stools, open to the family room."]
+    ],
+    materialsIntro: "A calm, warm palette for a family home: ivory walls and oak, cocoa velvet and rust linen, with marble and brass kept for the pieces that guests see first. A few olive cushions and plants lift it.",
+    materials: [["Oak floor","Guest, dining and family rooms"],["Marble-look floor","Foyer, corridors and kitchens"],["Textured oak","Feature walls"],["Velvet","Sofas, in cocoa brown"],["Travertine-look marble","Tables and the island top"],["Fluted glass","The sliding wall"],["Linen curtains","Rust, at the windows"],["Brass and marble","The screen"]],
+    sheetTitles: ["Guest journey","Zoning and layout","Ceiling and lighting","Screen and glass","Materials and finishes"]
+  },
+  ar: {
+    title: "شقة سكنية", tagline: "بلوط وكتان وضوء دافئ",
+    sector: "سكني", type: "شقة عائلية", location: "المملكة العربية السعودية",
+    areaText: "نحو 105 م² من مساحات المعيشة", client: "المدخل وغرفة الضيوف والطعام والمعيشة العائلية والمطبخان ودورة مياه الضيوف", clientLabel: "نطاق العمل",
+    role: "الفكرة التصميمية، التخطيط، التصميم الداخلي، الإظهار ثلاثي الأبعاد والرسومات التنفيذية، كمصمم في KAF",
+    tools: "AutoCAD، 3ds Max، Corona Renderer، Photoshop",
+    overview: [
+      "شقة عائلية سُلّمت فارغة. شمل التصميم المساحات المشتركة: مدخلًا، وغرفة ضيوف رسمية، وغرفة طعام خلف أبواب زجاجية منزلقة، وغرفة معيشة عائلية مفتوحة على مطبخها.",
+      "تدفئ أرضيات البلوط والجدران المكسوة بالخشب قاعدةً فاتحة من اللياسة العاجية، مع مخمل بدرجات البني، وستائر كتان بلون صدئي، ورخام فاتح على الطاولات."
+    ],
+    challenge: "كان على شقة واحدة أن تستقبل الضيوف رسميًا وأن تحتضن حياة العائلة اليومية، دون أن يتقاطع الاثنان ودون أن تفقد دفء البيت.",
+    solution: "تجتمع غرفة الضيوف وغرفة الطعام في جهة واحدة، يصل بينهما جدار من الأبواب الزجاجية المضلعة المنزلقة بطول 4 م، ويحجبهما عن الباب الرئيسي حاجز من النحاس والرخام. وتتشارك غرفة المعيشة العائلية والمطبخ المفتوح الجهة الأخرى، عبر الممر المؤدي إلى غرف النوم.",
+    beforeIntro: "سُلّمت الشقة فارغة: أرضيات بلاط، ولياسة عارية، وأسلاك مكشوفة عند نقاط الإنارة، وأبواب شرفات من الألمنيوم.",
+    figures: [["105","مترًا مربعًا: المدخل وغرفة الضيوف والطعام والمعيشة والمطبخان ودورة مياه الضيوف"],["4.00 م","طول جدار الأبواب الزجاجية المنزلقة بين غرفة الضيوف والطعام"],["2.80 م","ارتفاع السقف، مع تجاويف وإنارة على مسارات"]],
+    journeyIntro: "يدخل الضيوف إلى المدخل ثم ينعطفون إلى غرفة الضيوف وبجانبها غرفة الطعام. وتستخدم العائلة الممر إلى غرفة المعيشة والمطبخ، فلا يتقاطع الاثنان.",
+    journey: [
+      ["المدخل","ألواح بلوط على الجدار، وطاولة معلقة، وامتداد للنظر حتى غرفة المعيشة."],
+      ["الحاجز","حاجز من النحاس والرخام يحجب غرفة الضيوف عن الباب."],
+      ["غرفة الضيوف","كنب متقابل حول طاولة رخامية دائرية، تحت ثريا أسطوانية."],
+      ["غرفة الطعام","عشرة مقاعد خلف أبواب منزلقة من الزجاج المضلع."],
+      ["غرفة المعيشة","كنبة عميقة تواجه جدار التلفاز، والشرفة خلفها."],
+      ["المطبخ","جزيرة من البلوط مع كرسيين، مفتوحة على غرفة المعيشة."]
+    ],
+    materialsIntro: "ألوان هادئة دافئة لبيت عائلي: جدران عاجية وبلوط، ومخمل بني وستائر كتان بلون صدئي، مع الرخام والنحاس للقطع التي يراها الضيوف أولًا. وتضيف بعض الوسائد الزيتونية والنباتات لمسة حياة.",
+    materials: [["أرضية بلوط","غرف الضيوف والطعام والمعيشة"],["أرضية بمظهر الرخام","المدخل والممرات والمطبخان"],["بلوط محبب","الجدران المميزة"],["مخمل","الكنب، بلون بني"],["رخام بمظهر الترافرتين","الطاولات وسطح الجزيرة"],["زجاج مضلع","الجدار المنزلق"],["ستائر كتان","بلون صدئي على النوافذ"],["نحاس ورخام","الحاجز"]],
+    sheetTitles: ["رحلة الضيف","توزيع المناطق والتخطيط","السقف والإضاءة","الحاجز والزجاج","الخامات والتشطيبات"]
+  }
 }
 ];
