@@ -4,6 +4,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = n => String(n).padStart(2, "0");
+let wkAfter = "", wkIdx = -1;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const P = window.PROJECTS, S = window.SITE;
 
@@ -178,8 +179,15 @@ function renderIndex(anim) {
   if (filter !== "all" && !secs.includes(filter)) filter = "all";
   const label = k => pr(P.find(p => sectorKey(p) === k)).sector;
   // strip
+  const F = featured(), rest = P.filter(p => !F.includes(p)), k = rest.length;
+  const moreAr = n => n === 1 ? "مشروع آخر" : n === 2 ? "مشروعان آخران" : n <= 10 ? `${n} مشاريع أخرى` : `${n} مشروعًا آخر`;
+  $("#aoTitle").textContent = !k ? t.allTitle : lang === "ar" ? moreAr(k) : `+${k} more ${k === 1 ? "project" : "projects"}`;
   $("#archMeta").textContent = `${cnt(P.length, plural)} · ${cnt(secs.length, pluralS)}`;
-  $("#archStack").innerHTML = P.slice(0, 6).map((p, i) => `<i style="--i:${i}"><img src="img/${esc(p.slug)}/hero-m.webp" alt="" loading="lazy" decoding="async"></i>`).join("") + (P.length > 6 ? `<i class="more" style="--i:6">+${P.length - 6}</i>` : "");
+  const fill = (str, o) => str.replace(/\{(\w)\}/g, (_, c) => o[c]);
+  $("#wkCount").innerHTML = `<span>${esc(fill(t.more.lead, { a: F.length, b: P.length }))}</span><b>${esc(t.more.see)}</b><i class="wk-down" aria-hidden="true"></i>`;
+  wkAfter = k ? (lang === "ar" ? `و${moreAr(k)} بعدها` : fill(t.more.after, { k })) : "";
+  wkIdx = -1;
+  $("#archStack").innerHTML = [...rest, ...F].slice(0, 6).map((p, i) => `<i style="--i:${i}"><img src="img/${esc(p.slug)}/hero-m.webp" alt="" loading="lazy" decoding="async"></i>`).join("") + (P.length > 6 ? `<i class="more" style="--i:6">+${P.length - 6}</i>` : "");
   // drawer
   $("#filters").innerHTML = [["all", t.allFilter, P.length], ...secs.map(k => [k, label(k), P.filter(p => sectorKey(p) === k).length])]
     .map(([k, l, n]) => `<button type="button" role="tab" data-f="${esc(k)}" aria-selected="${k === filter}"><span>${esc(l)}</span><sup>${n}</sup></button>`).join("");
@@ -217,6 +225,8 @@ function closeArch(instant) {
   else { setTimeout(done, 650); archFrom?.focus?.({ preventScroll: true }); }
 }
 archOpenBtn.addEventListener("click", openArch);
+$("#wkCount").addEventListener("click", openArch);
+$("#wkPill").addEventListener("click", () => $("#all").scrollIntoView({ behavior: "smooth", block: "center" }));
 $("#archClose").addEventListener("click", () => closeArch());
 arch.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeArch(); } });
 // a picture in the drawer opens its project; the drawer steps aside right after the card has been measured
@@ -392,6 +402,14 @@ function scenes(y, vw, vh) {
       c.style.transform = d ? `scale(${(1 - d * .06).toFixed(4)})` : "";
       c.querySelectorAll(".shade").forEach(x => x.style.opacity = (d * .25).toFixed(3));
     });
+  }
+  // "case study 3 / 5 · 2 more below" pill while the cards pass, so nobody misses the archive
+  const sk = $("#cards").getBoundingClientRect(), pill = $("#wkPill");
+  const show = wkAfter && sk.top < vh * .45 && sk.bottom > vh * .75;
+  pill.classList.toggle("on", !!show);
+  if (show) {
+    let i = 0; cards.forEach((c, j) => { if (c.getBoundingClientRect().top < vh * .5) i = j; });
+    if (i !== wkIdx) { wkIdx = i; $("#wkPillTxt").innerHTML = `<b>${esc(L().more.pill.replace("{i}", pad(i + 1)).replace("{n}", pad(cards.length)))}</b><span>${esc(wkAfter)}</span>`; }
   }
 
   // 3D sequence

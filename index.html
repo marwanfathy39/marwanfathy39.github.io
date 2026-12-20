@@ -97,11 +97,13 @@
     <div class="head">
       <h2 class="title split" id="workTitle"></h2>
       <p class="lead" data-t="workIntro"></p>
+      <button class="wk-count" id="wkCount" type="button" aria-controls="arch"></button>
     </div>
     <div class="stack" id="cards"></div>
+    <button class="wk-pill" id="wkPill" type="button" tabindex="-1" aria-hidden="true"><span id="wkPillTxt"></span><i class="wk-down" aria-hidden="true"></i></button>
     <div class="all" id="all">
       <button class="arch-open" id="archOpen" type="button" aria-haspopup="dialog" aria-controls="arch">
-        <span class="ao-l"><span class="label" data-t="archLabel"></span><span class="all-title" data-t="allTitle"></span><span class="ao-meta" id="archMeta"></span></span>
+        <span class="ao-l"><span class="label" data-t="archLabel"></span><span class="all-title" id="aoTitle"></span><span class="ao-meta" id="archMeta"></span></span>
         <span class="ao-stack" id="archStack" aria-hidden="true"></span>
         <span class="ao-btn"><span data-t="archOpen"></span><i class="ao-arrow" aria-hidden="true"></i></span>
       </button>

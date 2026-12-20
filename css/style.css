@@ -1028,3 +1028,26 @@ html[lang=ar] .cf input[dir=ltr]{text-align:right}
 [data-theme=fun] .cf span{color:#F2B544}
 [data-theme=fun] .cf input:focus,[data-theme=fun] .cf textarea:focus{border-bottom-color:#F2B544}
 [data-theme=fun] .cform{border-color:rgba(246,231,218,.25)}
+
+/* "more projects" cues: count line under Case studies, pill while the cards pass, louder archive strip */
+.wk-count{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:22px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;font:500 13px/1.2 var(--sans);color:var(--muted);background:color-mix(in srgb,var(--card) 70%,transparent);transition:border-color .3s,color .3s}
+html[lang=ar] .wk-count{padding:10px 18px 10px 12px;font-size:15px}
+.wk-count b{color:var(--ink);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+html[lang=ar] .wk-count b{font-size:14px;letter-spacing:0}
+.wk-count:hover{border-color:var(--ink);color:var(--ink)}
+.wk-down{width:26px;height:26px;border-radius:50%;background:var(--ink);position:relative;flex:none}
+.wk-down::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-4px;border-right:1.5px solid var(--paper);border-bottom:1.5px solid var(--paper);transform:rotate(45deg)}
+.wk-pill{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:18;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 13px/1.2 var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .35s;white-space:nowrap}
+html[lang=ar] .wk-pill{padding:8px 18px 8px 8px;font-size:15px}
+.wk-pill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.wk-pill #wkPillTxt{display:flex;gap:10px;align-items:center}
+.wk-pill #wkPillTxt span{opacity:.72}
+.wk-pill #wkPillTxt span::before{content:"·";margin-inline-end:10px}
+.wk-pill .wk-down{background:var(--accent)}
+.wk-pill.on .wk-down{animation:wkb 1.6s var(--ease) infinite}
+@keyframes wkb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+[data-theme=dark] .wk-pill{background:var(--ink);color:var(--paper)}
+.arch-open .all-title{color:var(--accent)}
+@media (max-width:560px){.wk-pill{font-size:12px;gap:8px;padding:6px 6px 6px 14px}html[lang=ar] .wk-pill{padding:6px 14px 6px 6px}.wk-count{font-size:12px}}
+@media (max-width:820px){.wk-pill{top:84px;bottom:auto;transform:translate(-50%,-160%)}}
+.ao-stack i.more{direction:ltr}
