@@ -1114,3 +1114,25 @@ html[lang=ar] .wk-go{letter-spacing:0;font-size:15px}
 [data-theme=fun] .walks .label,[data-theme=fun] .walks .title .w2{color:#F2C14E}
 @media (max-width:900px){.walks-in{grid-template-columns:minmax(0,1fr)}.wk-card,.walks:not(.one) .wk-card{aspect-ratio:4/5}.walks-can{margin-top:26px}}
 @media (prefers-reduced-motion:reduce){.wl-orb b{animation-duration:8s}}
+/* 3+ walkthroughs: heading across the top, cards in a grid (swipe row on phones) */
+.walks.many .walks-in{grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,70px)}
+.walks.many .walks-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,6vw,110px);align-items:end}
+.walks.many .walks-head .label{grid-column:1/-1}
+.walks.many .walks-head .title{grid-column:1;grid-row:2/4;margin-bottom:0}
+.walks.many .walks-head .lead{grid-column:2;grid-row:2}
+.walks.many .walks-can{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;border-top:0;margin-top:18px}
+.walks.many .walks-can li{font-size:13.5px;align-items:flex-start;border-bottom:0;border-top:1px solid rgba(243,237,227,.16)}
+.walks.many .walks-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.walks.many .wk-card{aspect-ratio:4/3}
+.walks.many .wk-name{font-size:clamp(28px,2.6vw,42px)}
+.walkpanel .wp-list{max-height:min(360px,60vh);overflow:auto}
+@media (max-width:900px){
+  .walks.many .walks-head{display:block}
+  .walks.many .walks-can{grid-template-columns:minmax(0,1fr);border-top:1px solid rgba(243,237,227,.16)}
+  .walks.many .walks-can li{border-top:0;border-bottom:1px solid rgba(243,237,227,.16)}
+  .walks.many .walks-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}
+  .walks.many .walks-list::-webkit-scrollbar{display:none}
+  .walks.many .wk-card{flex:0 0 84%;scroll-snap-align:center;aspect-ratio:4/5}
+}
+.walks.many .wk-card:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:21/9}
+@media (max-width:900px){.walks.many .wk-card:first-child:nth-last-child(odd){aspect-ratio:4/5}}

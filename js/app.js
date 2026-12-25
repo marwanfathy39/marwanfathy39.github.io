@@ -295,6 +295,7 @@ function renderWalks() {
         <span class="wk-row"><span class="wk-go"><i class="wl-orb" aria-hidden="true"><b></b></i>${esc(t.walks.go)}<span class="arrow"></span></span><span class="wk-size">${esc(size(p))}</span></span></span>
     </a>`; }).join("");
   $("#walks").classList.toggle("one", w.length === 1);
+  $("#walks").classList.toggle("many", w.length > 2);
 }
 const wpanel = $("#walkPanel"), wbtn = $("#walkBtn");
 const closeWalk = () => { wpanel.classList.remove("open"); wbtn.setAttribute("aria-expanded", "false"); };
