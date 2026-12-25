@@ -286,9 +286,9 @@ function renderWalks() {
   split($("#walksTitle"), t.walks.title);
   $("#walksCan").innerHTML = t.walks.can.map(x => `<li>${esc(x)}</li>`).join("");
   const size = p => p.walkMB ? t.walks.size.replace("{mb}", p.walkMB) : "";
-  $("#walkList").innerHTML = w.map(p => { const c = pr(p); return `<a class="wp-row" href="${esc(p.walk)}"><span class="wp-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span><span class="wp-t"><b>${esc(c.title)}</b><span>${esc(c.type)} · ${esc(c.location)}</span></span><span class="arrow" aria-hidden="true"></span></a>`; }).join("");
+  $("#walkList").innerHTML = w.map(p => { const c = pr(p); return `<a class="wp-row" href="${esc(p.walk)}"><span class="wp-pic"><img src="${esc(p.walkPoster || p.walk + "poster.webp")}" alt="" loading="lazy"></span><span class="wp-t"><b>${esc(c.title)}</b><span>${esc(c.type)} · ${esc(c.location)}</span></span><span class="arrow" aria-hidden="true"></span></a>`; }).join("");
   $("#walksList").innerHTML = w.map((p, i) => { const c = pr(p); return `<a class="wk-card" href="${esc(p.walk)}" data-r>
-      <span class="wk-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span>
+      <span class="wk-pic"><img src="${esc(p.walkPoster || p.walk + "poster.webp")}" alt="" loading="lazy"></span>
       <span class="wk-veil" aria-hidden="true"></span><span class="wk-shade" aria-hidden="true"></span>
       <span class="wk-spine" aria-hidden="true"><b>${pad(i + 1)}</b><i></i><span>${esc(c.title)}</span></span>
       <span class="wk-top"><b>${pad(i + 1)}</b><span>${esc(c.sector)}</span></span>
@@ -578,7 +578,7 @@ function projectHTML(p) {
   if (p.walk) html += `
   <section class="p-sec">
     <div data-r>${h2("", lp.walk)}</div>
-    <a class="video walk-in" href="${esc(p.walk)}" data-r><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"><span class="wi-b">${esc(lp.walkGo)} <span class="arrow"></span></span></a>
+    <a class="video walk-in" href="${esc(p.walk)}" data-r><img src="${esc(p.walkPoster || p.walk + "poster.webp")}" alt="" loading="lazy"><span class="wi-b">${esc(lp.walkGo)} <span class="arrow"></span></span></a>
     <p class="wi-n" data-r>${esc(lp.walkNote)}</p>
   </section>`;
   if (p.iso !== false) html += `
