@@ -289,13 +289,23 @@ function renderWalks() {
   $("#walkList").innerHTML = w.map(p => { const c = pr(p); return `<a class="wp-row" href="${esc(p.walk)}"><span class="wp-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span><span class="wp-t"><b>${esc(c.title)}</b><span>${esc(c.type)} · ${esc(c.location)}</span></span><span class="arrow" aria-hidden="true"></span></a>`; }).join("");
   $("#walksList").innerHTML = w.map((p, i) => { const c = pr(p); return `<a class="wk-card" href="${esc(p.walk)}" data-r>
       <span class="wk-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span>
-      <span class="wk-veil" aria-hidden="true"></span>
+      <span class="wk-veil" aria-hidden="true"></span><span class="wk-shade" aria-hidden="true"></span>
+      <span class="wk-spine" aria-hidden="true"><b>${pad(i + 1)}</b><i></i><span>${esc(c.title)}</span></span>
       <span class="wk-top"><b>${pad(i + 1)}</b><span>${esc(c.sector)}</span></span>
       <span class="wk-bot"><span class="wk-name">${esc(c.title)}</span><span class="wk-meta">${esc(c.location)} · ${esc(p.year)} · ${esc(p.area)} ${m2}</span>
         <span class="wk-row"><span class="wk-go"><i class="wl-orb" aria-hidden="true"><b></b></i>${esc(t.walks.go)}<span class="arrow"></span></span><span class="wk-size">${esc(size(p))}</span></span></span>
     </a>`; }).join("");
   $("#walks").classList.toggle("one", w.length === 1);
-  $("#walks").classList.toggle("many", w.length > 2);
+  const cards = $$("#walksList .wk-card"), hover = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const open = c => cards.forEach(x => x.classList.toggle("on", x === c));
+  if (cards.length) open(cards[0]);
+  cards.forEach(c => {
+    if (hover) c.addEventListener("mouseenter", () => open(c));
+    let was = false;
+    c.addEventListener("pointerdown", () => { was = c.classList.contains("on"); });
+    c.addEventListener("focus", () => { if (!c.matches(":active")) open(c); });
+    c.addEventListener("click", e => { if (e.detail && !was) { e.preventDefault(); open(c); } else if (!e.detail && !c.classList.contains("on")) { e.preventDefault(); open(c); } });
+  });
 }
 const wpanel = $("#walkPanel"), wbtn = $("#walkBtn");
 const closeWalk = () => { wpanel.classList.remove("open"); wbtn.setAttribute("aria-expanded", "false"); };
