@@ -507,7 +507,7 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "residential-apartment", featured: false,   /* in All projects; case studies stay at 5 until Marwan picks */
+  slug: "residential-apartment", featured: false, walk: "walk/",   /* in All projects; case studies stay at 5 until Marwan picks */
   collage: ["hero-m.webp", "g06-t.webp"], num: "09", accent: "#9C4F32", year: "2026", area: "105",
   gallery: 10, sheets: 5,
   iso: ["iso.webp"],

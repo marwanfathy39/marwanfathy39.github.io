@@ -536,6 +536,12 @@ function projectHTML(p) {
       <div class="sh-nav"><button class="prev" type="button" aria-label="${esc(lp.prev)}"><span class="arrow"></span></button><button class="next" type="button" aria-label="${esc(lp.nextS)}"><span class="arrow"></span></button></div></div>
     <div class="sheets">${c.sheetTitles.map((s, i) => `<figure data-lb="sheets" data-i="${i}"><div class="sp"><img src="${base}s${pad(i + 1)}-t.webp" alt="${esc(s)}" loading="lazy"></div><figcaption><b>${pad(i + 1)}</b><span>${esc(s)}</span></figcaption></figure>`).join("")}</div>
   </section>`;
+  if (p.walk) html += `
+  <section class="p-sec">
+    <div data-r>${h2("", lp.walk)}</div>
+    <a class="video walk-in" href="${esc(p.walk)}" data-r><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"><span class="wi-b">${esc(lp.walkGo)} <span class="arrow"></span></span></a>
+    <p class="wi-n" data-r>${esc(lp.walkNote)}</p>
+  </section>`;
   if (p.iso !== false) html += `
   <section class="p-sec p-iso">
     <div data-r>${h2("", t.isoLabel)}</div>
