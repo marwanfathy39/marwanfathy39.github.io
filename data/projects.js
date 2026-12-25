@@ -573,4 +573,80 @@ window.PROJECTS = [
     sheetTitles: ["رحلة الضيف","توزيع المناطق والتخطيط","السقف والإضاءة","الحاجز والزجاج","الخامات والتشطيبات"]
   }
 }
+,{
+  slug: "la-casa-cafe",
+  featured: false,
+  collage: ["hero-m.webp","g03-t.webp"],
+  num: "10",
+  accent: "#A3673C",
+  year: "2026",
+  area: "175",
+  gallery: 10,
+  sheets: 5,
+  iso: ["iso.webp"],
+  baRatio: "3/4",
+  beforeAfter: [
+    {before:"before1.webp", after:"after1.webp",
+     en:["The shopfront","A bare concrete opening with a sales sign becomes travertine, black-framed glass and tables under two awnings."],
+     ar:["الواجهة","فتحة خرسانية عارية عليها لافتة بيع تتحول إلى ترافرتين وزجاج بإطارات سوداء وطاولات تحت مظلتين."]},
+    {before:"before2.webp", after:"after2.webp",
+     en:["The hall","From the door: the stair kept on the right, lit arches on the left and the coffee bar at the end."],
+     ar:["الصالة","من الباب: الدرج باقٍ على اليمين، وأقواس مضاءة على اليسار، والبار في نهاية الصالة."]},
+    {before:"before3.webp", after:"after3.webp",
+     en:["The first floor","Towards the back, where the stone water wall and the planting now stand."],
+     ar:["الدور الأول","باتجاه الخلف، حيث يقف الآن جدار الماء الحجري والنباتات."]}
+  ],
+  palette: [["#F2ECE2","Ivory plaster","لياسة عاجية"],["#D8C3A5","Travertine","ترافرتين"],["#B98A5E","Oak","بلوط"],["#A3673C","Caramel","كراميل"],["#6B3F26","Coffee","قهوة"],["#3E1F12","Dark roast","تحميص داكن"],["#2A2A2A","Black steel","حديد أسود"]],
+  video: null,
+  en: {
+    title: "La Casa Cafe",
+    tagline: "Caramel, stone and warm light",
+    sector: "Hospitality",
+    type: "Café",
+    location: "Saudi Arabia",
+    areaText: "About 175 m² over two floors, plus terraces",
+    client: "Brand identity by KAF's design team",
+    clientLabel: "Brand",
+    role: "Concept, layout, interior design, 3D visualisation and shop drawings, as the designer at KAF",
+    tools: "AutoCAD, 3ds Max, Corona Renderer",
+    overview: [
+      "A neighbourhood café on two floors behind a narrow shopfront. The ground floor holds the coffee bar, the kitchen and a long seating hall; a lit staircase leads up to a quieter lounge with a stone water wall and a terrace over the street.",
+      "The palette comes from the brand and the client's references: caramel and coffee browns over travertine and ivory plaster, with oak, soft bouclé seats and the open ceiling left raw."
+    ],
+    challenge: "A unit only 5.5 m wide and almost 20 m deep, handed over as a bare shell with a raw stair, had to feel open from the street and give the brand a clear face.",
+    solution: "The bar sits two thirds of the way in, so the street end stays open for seating and the kitchen stays out of sight. Lit arches run along one wall and circle mirrors along the other to widen the hall, the stair becomes a lit feature, and the first floor turns into a calmer lounge with a water wall and a terrace.",
+    beforeIntro: "The unit was handed over as a bare concrete shell in a new row of shops: two floors, a raw stair and blockwork walls.",
+    figures: [["175 m²","over two floors, plus a terrace and street seating"],["5.5 m","wide and almost 20 m deep on the ground floor"],["2.60 m","arches in rock texture along the hall"]],
+    journeyIntro: "Guests come in off the street straight to the bar, then sit in the long hall or climb to the lounge upstairs. The quieter tables, the water wall and the terrace are kept for the first floor.",
+    journey: [["The shopfront","Travertine strips, black frames and street tables under two awnings."],["The coffee bar","Order at the stone counter, under a neon sign."],["The arched wall","Rock-textured arches with the logo, lit from behind."],["The staircase","Steps lit from below lead to the first floor."],["The lounge","Bouclé chairs around a black grid wall and screen."],["The water wall","Stone, water and planting by the washrooms."]],
+    materialsIntro: "The colours start from the logo, caramel and dark coffee, and the client's references. They sit on warm stone and ivory plaster, with oak and bouclé to soften the raw ceiling.",
+    materials: [["Travertine","Shopfront and counter"],["Rock texture","Arches and columns"],["Oak","Bar wall and TV walls"],["Bouclé","Chairs, in warm grey"],["Stone-look tiles","Floors"],["Circle mirrors","Feature walls"],["Stacked stone","The water wall"],["Galvanised ducts","The open ceiling"]],
+    sheetTitles: ["Guest journey","Zoning and layout","Section D–D, the arched wall","Bar and water","Materials and finishes"]
+  },
+  ar: {
+    title: "لا كاسا كافيه",
+    tagline: "كراميل وحجر وضوء دافئ",
+    sector: "ضيافة",
+    type: "مقهى",
+    location: "المملكة العربية السعودية",
+    areaText: "نحو 175 م² على دورين، إضافة إلى التراسات",
+    client: "الهوية البصرية من فريق التصميم في KAF",
+    clientLabel: "العلامة",
+    role: "الفكرة والتخطيط والتصميم الداخلي والإظهار ثلاثي الأبعاد والمخططات التنفيذية، بصفتي المصمم في KAF",
+    tools: "AutoCAD و3ds Max وCorona Renderer",
+    overview: [
+      "مقهى حيّ على دورين خلف واجهة ضيقة. يضم الدور الأرضي البار والمطبخ وصالة جلوس طويلة، ويصعد درج مضاء إلى صالة أهدأ فيها جدار ماء حجري وتراس يطل على الشارع.",
+      "جاءت الألوان من العلامة ومن مراجع العميل: درجات الكراميل والقهوة فوق الترافرتين واللياسة العاجية، مع البلوط ومقاعد البوكليه الناعمة، وسقف مكشوف كما هو."
+    ],
+    challenge: "وحدة بعرض 5.5 م وعمق يقارب 20 م، سُلّمت هيكلًا خرسانيًا بدرج خام، وكان عليها أن تبدو مفتوحة من الشارع وأن تمنح العلامة واجهة واضحة.",
+    solution: "وُضع البار على بعد ثلثي العمق، فبقيت المنطقة المطلة على الشارع مفتوحة للجلوس وبقي المطبخ بعيدًا عن الأنظار. تمتد أقواس مضاءة على جدار ومرايا دائرية على الجدار المقابل لتوسيع الصالة، ويصبح الدرج عنصرًا مضاءً، ويتحول الدور الأول إلى صالة أهدأ بجدار ماء وتراس.",
+    beforeIntro: "سُلّمت الوحدة هيكلًا خرسانيًا عاريًا ضمن صف جديد من المحلات: دوران ودرج خام وجدران من البلوك.",
+    figures: [["175 م²","على دورين، مع تراس وجلسات على الرصيف"],["5.5 م","عرض الدور الأرضي، بعمق يقارب 20 م"],["2.60 م","ارتفاع الأقواس ذات الملمس الصخري في الصالة"]],
+    journeyIntro: "يدخل الضيوف من الشارع إلى البار مباشرة، ثم يجلسون في الصالة الطويلة أو يصعدون إلى الصالة العلوية. الطاولات الأهدأ وجدار الماء والتراس في الدور الأول.",
+    journey: [["الواجهة","شرائح ترافرتين وإطارات سوداء وطاولات على الرصيف تحت مظلتين."],["البار","الطلب عند الكاونتر الحجري تحت لافتة نيون."],["جدار الأقواس","أقواس بملمس صخري تحمل الشعار، مضاءة من الخلف."],["الدرج","درجات مضاءة من الأسفل تصعد إلى الدور الأول."],["الصالة العلوية","كراسي بوكليه حول جدار شبكي أسود وشاشة."],["جدار الماء","حجر وماء ونباتات قرب دورات المياه."]],
+    materialsIntro: "تبدأ الألوان من الشعار، الكراميل والقهوة الداكنة، ومن مراجع العميل، فوق حجر دافئ ولياسة عاجية، مع البلوط والبوكليه لتلطيف السقف المكشوف.",
+    materials: [["ترافرتين","الواجهة والكاونتر"],["ملمس صخري","الأقواس والأعمدة"],["بلوط","جدار البار وجدران الشاشات"],["بوكليه","الكراسي، بلون رمادي دافئ"],["بلاط بمظهر الحجر","الأرضيات"],["مرايا دائرية","الجدران المميزة"],["حجر مرصوص","جدار الماء"],["مجاري هواء مجلفنة","السقف المكشوف"]],
+    sheetTitles: ["رحلة الضيف","توزيع المناطق والتخطيط","مقطع D–D، جدار الأقواس","البار والماء","الخامات والتشطيبات"]
+  }
+}
 ];
