@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villa 2 · Marwan Fathy</title>
+<meta name="description" content="Walk through Villa 2, an interior by Marwan Fathy, in the browser.">
+<meta name="theme-color" content="#1F2A3A">
+<link rel="stylesheet" href="walk.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view"></canvas>
+<div id="veil"></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+
+<div id="ui" inert>
+  <header><a class="b" href="../#villa-2" data-l="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><p id="room" aria-live="polite"></p>
+    <span class="tools"><button class="b" id="planBtn" data-l="plan" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v7M12 15v5M4 13h8M16 13h4"/></svg></button><button class="b" id="matBtn" data-l="mats" aria-expanded="false" aria-controls="mats" hidden><svg viewBox="0 0 24 24"><path d="M5 4h6v13a3 3 0 0 1-6 0zM11 8l4-3 4.2 5-8.2 7M9.5 20H20v-6h-3.5"/></svg></button><button class="b" id="lampBtn" data-l="lamp" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 4h8l3 8H5zM12 12v7M8.5 20h7"/></svg></button><button class="b" id="soundBtn" data-l="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><button class="b" id="gameBtn" data-l="game" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg></button><button class="b" id="helpBtn" data-l="help"><svg viewBox="0 0 24 24"><path d="M9 9.5a3 3 0 1 1 4.4 2.6c-.9.5-1.4 1-1.4 2M12 17.4v.2"/></svg></button><button class="b" id="fullBtn" data-l="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></span>
+  </header>
+  <button id="door" hidden></button>
+  <button id="tv" hidden></button>
+  <div id="mats" inert></div>
+  <div id="plan"></div>
+  <p id="hint" class="how"></p>
+  <p id="rest" hidden data-t="rest"></p>
+</div>
+
+<main id="intro">
+  <button id="lang"></button>
+  <div class="card">
+    <p class="by" data-t="by"></p><h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
+    <div id="bar"><i></i></div>
+    <button id="start" disabled><span id="go" data-t="loading"></span> <span id="pct"></span></button>
+    <p id="msg" class="how" role="status"></p>
+    <a id="alt" hidden href="../#villa-2" data-t="photos"></a>
+  </div>
+</main>
+<script src="walk.js" type="module"></script>
+</body>
+</html>
