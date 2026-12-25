@@ -310,7 +310,7 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "villa-2", featured: false, walk: "walk-villa-2/", walkMB: 35,
+  slug: "villa-2", featured: false, walk: "walk-villa-2/", walkMB: 38,
   walkNote: { en: "The whole ground floor in your browser, on a computer or a phone. Change the sofa, floor, carpets, chairs and dining table, and switch the lamps. It loads about 35 MB, so Wi-Fi is best.",
     ar: "الدور الأرضي كاملًا في متصفحك، على الكمبيوتر أو الهاتف. غيّر الكنب والأرضية والسجاد والكراسي وطاولة الطعام، وشغّل الإضاءة. حجم التحميل نحو 35 ميجابايت، لذا يُفضّل استخدام Wi-Fi." },
     /* case studies = strongest 5 (Marwan, Dec 20) */ collage: ["hero-m.webp", "g13-t.webp"], num: "06", accent: "#8A5A3C", year: "2025", area: "74",
