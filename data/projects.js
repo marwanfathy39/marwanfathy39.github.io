@@ -440,7 +440,7 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "star-robusta", featured: true, collage: ["hero-m.webp", "g07-t.webp"], num: "08", accent: "#2E4D6B", year: "2024", area: "305",
+  slug: "star-robusta", featured: false, collage: ["hero-m.webp", "g07-t.webp"], num: "08", accent: "#2E4D6B", year: "2024", area: "305",
   gallery: 10, sheets: 5,
   video: { type: "file", src: "video/star-robusta-film.mp4", poster: "video/star-robusta-film.webp" },   /* from "Star robusta vid 1", silent, hosted with the site */
   iso: ["iso.webp"],
@@ -575,7 +575,7 @@ window.PROJECTS = [
 }
 ,{
   slug: "la-casa-cafe",
-  featured: false,
+  featured: true,
   collage: ["hero-m.webp","g03-t.webp"],
   num: "10",
   accent: "#A3673C",
