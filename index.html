@@ -27,6 +27,14 @@
     <a href="#contact" data-t="nav.contact"></a>
   </nav>
   <div class="tools">
+    <div class="style-wrap walk-wrap" id="walkWrap" hidden>
+      <button class="pill walk-link" id="walkBtn" type="button" aria-expanded="false" aria-controls="walkPanel"><i class="wl-orb" aria-hidden="true"><b></b></i><span class="lg" data-t="nav.walk"></span><span class="sm" data-t="nav.walkShort"></span></button>
+      <div class="stylepanel walkpanel" id="walkPanel">
+        <span class="label" data-t="walks.label"></span>
+        <div class="wp-list" id="walkList"></div>
+        <a class="wp-all" href="#walks" data-t="walks.all"></a>
+      </div>
+    </div>
     <div class="style-wrap pdf-wrap">
       <button class="pill ghost pdf-link" id="pdfBtn" type="button" aria-expanded="false" aria-controls="pdfPanel"><span class="lg" data-t="nav.pdf"></span><span class="sm" data-t="nav.pdfShort"></span><span class="caret" aria-hidden="true"></span></button>
       <div class="stylepanel pdfpanel" id="pdfPanel">
@@ -107,6 +115,18 @@
         <span class="ao-stack" id="archStack" aria-hidden="true"></span>
         <span class="ao-btn"><span data-t="archOpen"></span><i class="ao-arrow" aria-hidden="true"></i></span>
       </button>
+    </div>
+  </section>
+
+  <section class="walks" id="walks" hidden>
+    <div class="walks-in">
+      <div class="walks-head">
+        <span class="label"><i class="wl-dot" aria-hidden="true"></i><span data-t="walks.label"></span></span>
+        <h2 class="title split" id="walksTitle"></h2>
+        <p class="lead" data-t="walks.lead"></p>
+        <ul class="walks-can" id="walksCan"></ul>
+      </div>
+      <div class="walks-list" id="walksList"></div>
     </div>
   </section>
 

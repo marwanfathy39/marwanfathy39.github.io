@@ -73,6 +73,7 @@ function renderMain() {
   split($("#aboutTitle"), t.aboutTitle);
   split($("#contactTitle"), t.contactTitle);
   split($("#isoTitle"), t.isoTitle);
+  renderWalks();
   $("#sayText").innerHTML = `<span class="pic"><img src="img/tharaa/g10-t.webp" alt="" loading="lazy"></span>` + t.say.split(" ").map(w => `<span class="sw">${esc(w)}</span>`).join(" ");
   // photo sequence: a few gallery pictures from every project, mixed, small files
   mqSeq = [];
@@ -274,6 +275,33 @@ pbtn.addEventListener("click", e => { e.stopPropagation(); panel.classList.remov
 ppanel.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest(".pdfopt")) setTimeout(() => { ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); }, 150); });
 tbtn.addEventListener("click", () => { ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); });
 document.addEventListener("click", () => { panel.classList.remove("open"); tbtn.setAttribute("aria-expanded", "false"); ppanel.classList.remove("open"); pbtn.setAttribute("aria-expanded", "false"); });
+
+
+/* ================= live 3D walkthroughs: header button + home section, built from projects with "walk" ================= */
+const walkList = () => P.filter(p => p.walk);
+function renderWalks() {
+  const t = L(), w = walkList(), m2 = lang === "ar" ? "م²" : "m²";
+  $("#walkWrap").hidden = $("#walks").hidden = !w.length;
+  if (!w.length) return;
+  split($("#walksTitle"), t.walks.title);
+  $("#walksCan").innerHTML = t.walks.can.map(x => `<li>${esc(x)}</li>`).join("");
+  const size = p => p.walkMB ? t.walks.size.replace("{mb}", p.walkMB) : "";
+  $("#walkList").innerHTML = w.map(p => { const c = pr(p); return `<a class="wp-row" href="${esc(p.walk)}"><span class="wp-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span><span class="wp-t"><b>${esc(c.title)}</b><span>${esc(c.type)} · ${esc(c.location)}</span></span><span class="arrow" aria-hidden="true"></span></a>`; }).join("");
+  $("#walksList").innerHTML = w.map((p, i) => { const c = pr(p); return `<a class="wk-card" href="${esc(p.walk)}" data-r>
+      <span class="wk-pic"><img src="${esc(p.walk)}poster.webp" alt="" loading="lazy"></span>
+      <span class="wk-veil" aria-hidden="true"></span>
+      <span class="wk-top"><b>${pad(i + 1)}</b><span>${esc(c.sector)}</span></span>
+      <span class="wk-bot"><span class="wk-name">${esc(c.title)}</span><span class="wk-meta">${esc(c.location)} · ${esc(p.year)} · ${esc(p.area)} ${m2}</span>
+        <span class="wk-row"><span class="wk-go"><i class="wl-orb" aria-hidden="true"><b></b></i>${esc(t.walks.go)}<span class="arrow"></span></span><span class="wk-size">${esc(size(p))}</span></span></span>
+    </a>`; }).join("");
+  $("#walks").classList.toggle("one", w.length === 1);
+}
+const wpanel = $("#walkPanel"), wbtn = $("#walkBtn");
+const closeWalk = () => { wpanel.classList.remove("open"); wbtn.setAttribute("aria-expanded", "false"); };
+wbtn.addEventListener("click", e => { e.stopPropagation(); $$(".stylepanel.open").forEach(x => { if (x !== wpanel) x.classList.remove("open"); }); const o = !wpanel.classList.contains("open"); wpanel.classList.toggle("open", o); wbtn.setAttribute("aria-expanded", o); });
+wpanel.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest("a")) setTimeout(closeWalk, 150); });
+document.addEventListener("click", closeWalk);
+pbtn.addEventListener("click", closeWalk); tbtn.addEventListener("click", closeWalk);
 
 /* ================= reveal on scroll ================= */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
@@ -681,7 +709,7 @@ $("#lbPrev").addEventListener("click", () => goLB(lbI - 1));
 $("#lbNext").addEventListener("click", () => goLB(lbI + 1));
 
 /* ================= routing (plain #name) ================= */
-const sections = ["home", "work", "about", "contact"];
+const sections = ["home", "work", "walks", "about", "contact"];
 function route(first) {
   const h = decodeURIComponent(location.hash.slice(1));
   if (P.some(p => p.slug === h)) { openProject(h, first); return; }
