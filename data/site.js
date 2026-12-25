@@ -63,7 +63,7 @@ window.SITE = {
       overview: "Project overview", type: "Type", location: "Location", year: "Year", area: "Area",
       client: "Client", role: "My role", tools: "Tools", challenge: "Challenge", solution: "Solution",
       journey: "Visitor journey", drawings: "From the drawings", drawingsNote: "Drawn from the shop drawings. Tap a sheet to view it full size.",
-      materials: "Materials and finishes", palette: "Palette", gallery: "Final visuals", video: "Walkthrough", walk: "Walk inside", walkGo: "Start walking", walkNote: "The whole apartment in your browser, on a computer or a phone. Change the floors and fabrics, switch the lamps and the TV. It loads about 55 MB, so Wi-Fi is best.",
+      materials: "Materials and finishes", palette: "Palette", gallery: "Final visuals", video: "Walkthrough", walk: "Walk inside", walkGo: "Start walking", walkNote: "The whole apartment in your browser, on a computer or a phone. Change the floors and fabrics, switch the lamps and the TV. It loads about 40 MB, so Wi-Fi is best.",
       before: "Before and after", beforeL: "Before", afterL: "After", drag: "Drag to compare",
       next: "Next project", close: "Close", back: "All work", prev: "Previous", nextS: "Next"
     }
@@ -114,7 +114,7 @@ window.SITE = {
       overview: "عن المشروع", type: "النوع", location: "الموقع", year: "السنة", area: "المساحة",
       client: "العميل", role: "دوري في المشروع", tools: "البرامج المستخدمة", challenge: "التحدي", solution: "الحل",
       journey: "رحلة الزائر", drawings: "من الرسومات التنفيذية", drawingsNote: "مبنية على الرسومات التنفيذية. اضغط على أي لوحة لعرضها كاملة.",
-      materials: "الخامات والتشطيبات", palette: "لوحة الألوان", gallery: "الصور النهائية", video: "جولة مصوّرة", walk: "تجوّل في الداخل", walkGo: "ابدأ الجولة", walkNote: "الشقة كاملة في متصفحك، على الكمبيوتر أو الهاتف. غيّر الأرضيات والأقمشة، وشغّل الإضاءة والتلفاز. حجم التحميل نحو 55 ميغابايت، لذا يُفضّل استخدام Wi-Fi.",
+      materials: "الخامات والتشطيبات", palette: "لوحة الألوان", gallery: "الصور النهائية", video: "جولة مصوّرة", walk: "تجوّل في الداخل", walkGo: "ابدأ الجولة", walkNote: "الشقة كاملة في متصفحك، على الكمبيوتر أو الهاتف. غيّر الأرضيات والأقمشة، وشغّل الإضاءة والتلفاز. حجم التحميل نحو 40 ميغابايت، لذا يُفضّل استخدام Wi-Fi.",
       before: "قبل وبعد", beforeL: "قبل", afterL: "بعد", drag: "اسحب للمقارنة",
       next: "المشروع التالي", close: "إغلاق", back: "جميع الأعمال", prev: "السابق", nextS: "التالي"
     }
