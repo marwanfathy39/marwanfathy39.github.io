@@ -579,7 +579,7 @@ function projectHTML(p) {
   <section class="p-sec">
     <div data-r>${h2("", lp.walk)}</div>
     <a class="video walk-in" href="${esc(p.walk)}" data-r><img src="${esc(p.walkPoster || p.walk + "poster.webp")}" alt="" loading="lazy"><span class="wi-b">${esc(lp.walkGo)} <span class="arrow"></span></span></a>
-    <p class="wi-n" data-r>${esc(lp.walkNote)}</p>
+    <p class="wi-n" data-r>${esc(p.walkNote ? p.walkNote[lang] : lp.walkNote)}</p>
   </section>`;
   if (p.iso !== false) html += `
   <section class="p-sec p-iso">

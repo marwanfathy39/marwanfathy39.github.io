@@ -56,5 +56,5 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;paddin
 #soundBtn .off{display:none}#soundBtn[aria-pressed=false] .off{display:inline}#soundBtn[aria-pressed=false] .on{display:none}#soundBtn[aria-pressed=true]{color:var(--accent)}
 #credit{position:absolute;margin:0;inset-inline-end:var(--g);bottom:max(14px,env(safe-area-inset-bottom));font-size:12px;color:#fff;background:rgba(31,42,58,.7);border-radius:12px;padding:3px 10px;max-width:min(420px,calc(100vw - 28px))}
 /* phones: the switches sit by the right thumb, the walking control by the left */
-@media(pointer:coarse) and (max-width:560px){#lampBtn,#soundBtn{position:fixed;inset-inline-end:var(--g);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 52px)}#soundBtn{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px)}#credit{font-size:11px;padding:2px 8px}}
+@media(pointer:coarse) and (max-width:560px){#lampBtn,#soundBtn{position:fixed;right:var(--g);left:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 52px)}#soundBtn{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px)}#credit{font-size:11px;padding:2px 8px}}
 #rest.here{top:36%;bottom:auto;font-size:16px;padding:14px 24px;z-index:4}
