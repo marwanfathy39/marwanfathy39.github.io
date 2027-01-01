@@ -1143,3 +1143,5 @@ html[lang=ar] .wk-go{letter-spacing:0;font-size:15px}
 @media (prefers-reduced-motion:reduce){.wl-orb b{animation-duration:8s}}
 .walkpanel .wp-list{max-height:min(360px,60vh);overflow:auto}
 @media (max-width:900px){.walks-in{grid-template-columns:minmax(0,1fr)}.walks-can{margin-top:26px}}
+/* link to the offer page, under the walkthroughs */
+.walks-offer{margin:28px 0 0;font-size:16px;line-height:1.6;color:rgba(243,237,227,.86)}.walks-offer a{display:inline-block;padding:6px 0;color:#EBC39A;font-weight:500;text-decoration:underline;text-underline-offset:5px}.walks-offer a:hover{color:#F3EDE3}
