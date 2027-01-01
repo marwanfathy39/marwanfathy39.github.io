@@ -132,7 +132,10 @@ window.PROJECTS = [
   }
 },
 {
-  slug: "shift-ward", featured: true, collage: ["g02-t.webp"], num: "03", accent: "#8D4E17", year: "2026", area: "95",
+  slug: "shift-ward", featured: true, walk: "walk-shift-ward/", walkMB: 36,
+  walkNote: { en: "The whole shop in your browser, on a computer or a phone. Change the chairs, floor, wood and wrapping wall, and switch the lights. It loads about 35 MB, so Wi-Fi is best.",
+    ar: "المتجر كاملًا في متصفحك، على الكمبيوتر أو الهاتف. غيّر الكراسي والأرضية والخشب وجدار التغليف، وشغّل الإضاءة. حجم التحميل نحو 35 ميجابايت، لذا يُفضّل استخدام Wi-Fi." },
+  collage: ["g02-t.webp"], num: "03", accent: "#8D4E17", year: "2026", area: "95",
   gallery: 12, sheets: 7, video: null,
   palette: [["#F1E1D0","Warm ivory","عاجي دافئ"],["#E6C9AC","Soft sand","رملي ناعم"],["#C79E7B","Natural oak","بلوط طبيعي"],["#B48A64","Honey wood","خشب عسلي"],["#D69651","Champagne gold","ذهبي شامبين"],["#8D4E17","Deep bronze","برونزي داكن"]],
   en: {
