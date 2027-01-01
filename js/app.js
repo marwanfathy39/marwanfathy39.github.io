@@ -125,7 +125,7 @@ function renderMain() {
   $("#aboutFacts").innerHTML = list(t.eduTitle, t.edu) + list(t.toolsTitle, t.tools) + list(t.langTitle, t.langs) +
     `<div data-r><h3 class="label">${esc(t.sectorsTitle)}</h3><div class="chips">${t.sectors.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>`;
 
-  const wa = `https://wa.me/${S.whatsapp}`, mail = `mailto:${S.email}`;
+  const wa = `https://wa.me/${S.whatsapp}`, mail = `mailto:${S.email}?subject=${encodeURIComponent(`${MAIL_TAG} Enquiry`)}`;
   renderForm(t);
   $("#contactLinks").innerHTML = [
     [t.whatsappLabel, S.phone, wa, S.phone],
@@ -143,6 +143,8 @@ function renderMain() {
 }
 
 /* ================= contact form: writes an email to Marwan in the visitor's own mail app ================= */
+// fixed start of every email subject from the site, the same in both languages, so one inbox filter catches them all
+const MAIL_TAG = "[Portfolio website]";
 function renderForm(t) {
   const f = $("#cform"); if (!f) return; const F = t.form;
   const keep = {}; f.querySelectorAll("input,textarea").forEach(el => keep[el.name] = el.value);
@@ -160,8 +162,8 @@ function renderForm(t) {
     const ok = v("name") && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")) && v("msg");
     f.classList.toggle("bad", !ok);
     if (!ok) { note.textContent = F.err; return; }
-    const subject = v("topic") || `${F.subj} ${v("name")}`;
-    const body = `${v("msg")}\n\n${v("name")}\n${v("email")}`;
+    const subject = `${MAIL_TAG} ${v("topic") ? `${v("name")}: ${v("topic")}` : `${F.subj} ${v("name")}`}`;
+    const body = `${v("msg")}\n\n${v("name")}\n${v("email")}\n\nSent from the contact form on ${location.host}`;
     location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     note.textContent = F.sent;
   };
